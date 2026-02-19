@@ -1,0 +1,248 @@
+<section id="home" class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">WELCOME TO MY SPACE</p>
+    <h1 class="hero-title"><span>{{ profile?.heroTitle || 'A Senior Software Engineer' }}</span><br />{{ profile?.heroSubtitle || 'With High Skills' }}</h1>
+    <p class="hero-copy">{{ profile?.heroDescription || 'I build secure backend services, scalable APIs, and performant web applications.' }}</p>
+    <div class="hero-actions">
+      <button class="btn-outline" type="button" (click)="downloadCv()">Download CV</button>
+      <a class="link-arrow" href="#contact">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <img [src]="profile?.avatarUrl || 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=1200&auto=format&fit=crop'" alt="Hero portrait" />
+  </div>
+</section>
+
+<section class="hero-cards">
+  <article class="quote-card">
+    <p class="card-label">PROFESSIONAL QUOTES</p>
+    <h3>" Reliable systems with clean architecture "</h3>
+  </article>
+  <article class="detail-card">
+    <p>{{ profile?.summary || 'Software engineer focused on backend systems and scalable APIs.' }}</p>
+    <ul>
+      <li>Strong Engineering Foundation</li>
+      <li>Production-Ready Delivery</li>
+    </ul>
+  </article>
+  <article class="stat-card">
+    <h3>{{ projects.length || 12 }}+</h3>
+    <p>Projects Completed</p>
+    <small>Real impact delivered for clients worldwide.</small>
+  </article>
+</section>
+
+<section id="profile" class="profile">
+  <div class="profile-media">
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1400&auto=format&fit=crop" alt="Profile working" />
+    <div class="badge">Backend Specialist</div>
+    <div class="badge dark">API & System Design</div>
+  </div>
+  <div class="profile-text">
+    <p class="eyebrow">WELCOME TO MY SPACE</p>
+    <h2>{{ profile?.name || 'Ridoy Hossain' }} · {{ profile?.title || 'Software Engineer' }}</h2>
+    <p>{{ profile?.summary || 'I focus on scalable backend systems, clean APIs, and performant frontends.' }}</p>
+    <div class="checklist">
+      <span>API Design & Architecture</span>
+      <span>Backend Performance</span>
+      <span>Frontend Engineering</span>
+      <span>DevOps & Delivery</span>
+    </div>
+    <div class="profile-actions">
+      <a class="btn-solid" href="#contact">Learn More</a>
+      <span class="play">Play</span>
+    </div>
+    <div class="social-links">
+      <a *ngFor="let social of socials" [href]="social.url" target="_blank">{{ social.platform }}</a>
+    </div>
+    <div class="education">
+      <p *ngIf="bsc">BSc: {{ bsc.institution }} · {{ bsc.subject }} ({{ bsc.year_start }} - {{ bsc.year_end }})</p>
+      <p *ngIf="msc">MSc: {{ msc.institution }} · {{ msc.subject }} ({{ msc.year_start }} - {{ msc.year_end }})</p>
+    </div>
+  </div>
+</section>
+
+<section class="collaboration">
+  <div class="collab-text">
+    <p class="eyebrow light">TRUSTED & DEDICATION</p>
+    <h2>Great for Collaboration Projects</h2>
+    <p>Clear communication, reliable delivery, and structured engineering practices.</p>
+    <ul>
+      <li>On-time Delivery</li>
+      <li>Milestone Driven</li>
+      <li>Quality First</li>
+    </ul>
+  </div>
+  <div class="collab-media">
+    <div class="rating">
+      <h3>9 / 10</h3>
+      <p>Rating Based From My Clients & Partner Collaboration</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&auto=format&fit=crop" alt="Collaboration" />
+    <div class="thumbs">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&auto=format&fit=crop" alt="Thumb" />
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format&fit=crop" alt="Thumb" />
+    </div>
+  </div>
+</section>
+
+<section id="services" class="skills">
+  <div class="skills-media">
+    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&auto=format&fit=crop" alt="Skills" />
+  </div>
+  <div class="skills-panel">
+    <p class="eyebrow">UPDATE SKILLS</p>
+    <h2>Engineering Skills & Stack</h2>
+    <p>Continuous learning across backend, frontend, and DevOps tools.</p>
+    <div class="skills-bars">
+      <div class="skill" *ngFor="let skill of skills; trackBy: trackByTitle">
+        <span>{{ skill.name }}</span>
+        <div class="bar"><span [style.width.%]="skill.level"></span></div>
+      </div>
+    </div>
+    <div class="programming">
+      <h3>Programming Focus</h3>
+      <div class="pill" *ngFor="let prog of programming">{{ prog.name }} · {{ prog.level }}%</div>
+    </div>
+  </div>
+</section>
+
+<section class="services-grid">
+  <header>
+    <p class="eyebrow">WHAT I CAN DO</p>
+    <h2>Skills & Services I Can Deliver</h2>
+  </header>
+  <div class="service-cards">
+    <article *ngFor="let service of services">
+      <h3>{{ service.title }}</h3>
+      <p>{{ service.desc }}</p>
+      <a href="#projects">View Detail</a>
+    </article>
+  </div>
+  <a class="btn-solid" href="#services">All Skills & Services</a>
+</section>
+
+<section id="projects" class="projects">
+  <div class="projects-left">
+    <p class="eyebrow">OUR PROJECTS</p>
+    <h2>My Latest Projects</h2>
+    <p>Real products built with modern software engineering practices.</p>
+    <div class="category-list">
+      <button *ngFor="let cat of categories" type="button">{{ cat }}</button>
+    </div>
+  </div>
+  <div class="projects-grid">
+    <article *ngFor="let project of projects" class="project-card">
+      <img [src]="project.image_url || 'https://images.unsplash.com/photo-1487014679447-9f8336841d58?w=800&auto=format&fit=crop'" alt="Project" />
+      <div class="overlay">
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        <div class="links">
+          <a *ngIf="project.live_url" [href]="project.live_url" target="_blank">Live</a>
+          <a *ngIf="project.repo_url" [href]="project.repo_url" target="_blank">Repo</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="certificates">
+  <header>
+    <p class="eyebrow">CERTIFICATES</p>
+    <h2>Primary Certificates</h2>
+  </header>
+  <div class="cert-grid">
+    <article *ngFor="let cert of primaryCerts">
+      <h3>{{ cert.title }}</h3>
+      <p>{{ cert.issuer }}</p>
+      <small>{{ cert.date_earned }}</small>
+      <a *ngIf="cert.verify_url" [href]="cert.verify_url" target="_blank">Verify</a>
+    </article>
+  </div>
+  <header>
+    <p class="eyebrow">CERTIFICATES</p>
+    <h2>Secondary Certificates</h2>
+  </header>
+  <div class="cert-grid">
+    <article *ngFor="let cert of secondaryCerts">
+      <h3>{{ cert.title }}</h3>
+      <p>{{ cert.issuer }}</p>
+      <small>{{ cert.date_earned }}</small>
+      <a *ngIf="cert.verify_url" [href]="cert.verify_url" target="_blank">Verify</a>
+    </article>
+  </div>
+</section>
+
+<section id="contact" class="cta">
+  <div class="cta-media">
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&auto=format&fit=crop" alt="Call" />
+  </div>
+  <div class="cta-box">
+    <p class="eyebrow light">HIRE ME NOW</p>
+    <h2>Let's Start Collaboration With Me Today</h2>
+    <p>Reach out for backend, frontend, or full-stack delivery support.</p>
+    <div class="cta-contact">
+      <span>Lets Make a Call</span>
+      <strong>{{ profile?.phone || '(+880) 1714 000 000' }}</strong>
+    </div>
+    <div class="cta-actions">
+      <button type="button" class="btn-outline" (click)="downloadCv()">Download CV</button>
+      <a class="link-arrow light" href="#contact-form">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact-form" class="contact-form">
+  <h2>Let’s Work Together</h2>
+  <form [formGroup]="form" (ngSubmit)="submitContact()">
+    <input formControlName="name" placeholder="Your Name" />
+    <input formControlName="email" placeholder="Email" />
+    <textarea rows="5" formControlName="message" placeholder="Tell me about your project"></textarea>
+    <button type="submit" class="btn-solid">Send Message</button>
+  </form>
+  <p class="status" *ngIf="formStatus">{{ formStatus }}</p>
+</section>
+
+<section id="blog" class="blog">
+  <header>
+    <p class="eyebrow">OUR RESOURCE</p>
+    <h2>Engineering Notes & Resource Share</h2>
+  </header>
+  <div class="blog-grid">
+    <article *ngFor="let post of blogPosts">
+      <span class="tag">{{ post.tag }}</span>
+      <h3>{{ post.title }}</h3>
+      <p>Short tips and patterns from real-world engineering work.</p>
+      <a href="#">Read More</a>
+      <small>{{ post.date }} · No Comments</small>
+    </article>
+  </div>
+</section>
+
+<footer id="footer" class="footer">
+  <div>
+    <h3>Quick Links</h3>
+    <a href="#home">Homepage</a>
+    <a href="#services">My Skills</a>
+    <a href="#projects">Projects & Portfolio</a>
+    <a href="#contact">Contact Me</a>
+  </div>
+  <div>
+    <h3>Lets Collaborate</h3>
+    <a href="#">Backend Engineering</a>
+    <a href="#">Frontend Development</a>
+    <a href="#">System Design</a>
+    <a href="#">DevOps</a>
+  </div>
+  <div>
+    <h3>Keep Connected</h3>
+    <p>Get My Resource For Free</p>
+    <div class="subscribe">
+      <input placeholder="Email" />
+      <button class="btn-solid" type="button">Subscribe</button>
+    </div>
+    <div class="socials">
+      <a *ngFor="let social of socials" [href]="social.url" target="_blank">{{ social.platform }}</a>
+    </div>
+  </div>
+</footer>

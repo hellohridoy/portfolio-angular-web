@@ -1,0 +1,63 @@
+<div [formGroup]="formGroup" class="mb-4">
+  <!-- Label (optional) -->
+  @if (label) {
+    <label class="block text-sm font-medium text-gray-700 mb-2">
+      {{ label }}
+    </label>
+  }
+
+  <!-- Input Container -->
+  <div class="relative">
+    <!-- Icon (optional) -->
+    @if (icon) {
+      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+        <i [class]="getIconClass()"></i>
+      </div>
+    }
+
+    <!-- Input -->
+    <input
+      [type]="type"
+      [formControlName]="controlName"
+      [placeholder]="placeholder"
+      [class.pl-10]="icon"
+      [class.border-red-500]="control.invalid && control.touched"
+      [class]="'w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 placeholder-gray-400 ' + customClasses"
+    />
+
+    <!-- Password visibility toggle (only for password fields) -->
+    @if (type === 'password') {
+      <div
+        class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-gray-400 hover:text-gray-600"
+        (click)="togglePasswordVisibility()">
+        <i [class]="passwordVisible ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+      </div>
+    }
+  </div>
+
+  <!-- Error Message (optional) -->
+<!--  @if (control?.invalid && control?.touched) {-->
+<!--    <div class="mt-1 text-sm text-red-600">-->
+<!--      &lt;!&ndash; Custom error message or default validation messages &ndash;&gt;-->
+<!--      @if (errorMessage) {-->
+<!--        <span>{{ errorMessage }}</span>-->
+<!--      } @else {-->
+<!--        @if (control?.errors?.['required']) {-->
+<!--          <span>This field is required</span>-->
+<!--        }-->
+<!--        @if (control?.errors?.['email']) {-->
+<!--          <span>Please enter a valid email</span>-->
+<!--        }-->
+<!--        @if (control?.errors?.['minlength']) {-->
+<!--          <span>Minimum length is {{ control?.errors?.['minlength']?.requiredLength }}</span>-->
+<!--        }-->
+<!--        @if (control?.errors?.['maxlength']) {-->
+<!--          <span>Maximum length is {{ control?.errors?.['maxlength']?.requiredLength }}</span>-->
+<!--        }-->
+<!--        @if (control?.errors?.['pattern']) {-->
+<!--          <span>Invalid format</span>-->
+<!--        }-->
+<!--      }-->
+<!--    </div>-->
+<!--  }-->
+</div>

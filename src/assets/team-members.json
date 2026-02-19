@@ -1,0 +1,231 @@
+{
+  "teamMembers": [
+    {
+      "id": "1",
+      "name": "Sayekat Chakraborty",
+      "employeeId": "2314",
+      "role": "UX Designer",
+      "unit": "UI/UX Design",
+      "avatarUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face&auto=format",
+      "projects": [
+        {
+          "id": "p1",
+          "name": "Microfinance Mobile App",
+          "type": "mobile",
+          "status": "active",
+          "priority": "high",
+          "workLogs": [40, 32, 48, 36, 44, 0, 0, 42, 38, 45, 50, 35]
+        },
+        {
+          "id": "p2",
+          "name": "Client Portal Enhancement",
+          "type": "web",
+          "status": "active",
+          "priority": "medium",
+          "workLogs": [20, 24, 16, 20, 28, 0, 0, 18, 22, 25, 30, 20]
+        },
+        {
+          "id": "p3",
+          "name": "BRAC Banking Mobile App",
+          "type": "mobile",
+          "status": "completed",
+          "priority": "low",
+          "workLogs": [16, 20, 12, 8, 4, 0, 0, 8, 12, 0, 0, 0]
+        }
+      ],
+      "expanded": false,
+      "totalCapacity": 176,
+      "skills": ["UI Design", "UX Research", "Prototyping", "Figma"]
+    },
+    {
+      "id": "3",
+      "name": "Ahmed Rahman",
+      "employeeId": "2316",
+      "role": "Backend Developer",
+      "unit": "Backend Development",
+      "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face&auto=format",
+      "projects": [
+        {
+          "id": "p6",
+          "name": "API Gateway Service",
+          "type": "backend",
+          "status": "active",
+          "priority": "critical",
+          "workLogs": [80, 76, 84, 72, 88, 0, 0, 75, 80, 85, 90, 78]
+        },
+        {
+          "id": "p7",
+          "name": "Authentication Service",
+          "type": "backend",
+          "status": "testing",
+          "priority": "high",
+          "workLogs": [48, 52, 44, 56, 40, 0, 0, 50, 45, 55, 48, 50]
+        }
+      ],
+      "expanded": false,
+      "totalCapacity": 176,
+      "skills": ["Node.js", "Python", "Docker", "AWS"]
+    },
+    {
+      "id": "4",
+      "name": "Maria Garcia",
+      "employeeId": "2317",
+      "role": "QA Engineer",
+      "unit": "Quality Assurance",
+      "avatarUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=32&h=32&fit=crop&crop=face&auto=format",
+      "projects": [
+        {
+          "id": "p8",
+          "name": "Automated Testing Suite",
+          "type": "testing",
+          "status": "active",
+          "priority": "high",
+          "workLogs": [56, 60, 52, 64, 58, 0, 0, 62, 54, 60, 65, 58]
+        },
+        {
+          "id": "p9",
+          "name": "Performance Testing",
+          "type": "testing",
+          "status": "active",
+          "priority": "medium",
+          "workLogs": [24, 20, 28, 16, 22, 0, 0, 26, 24, 30, 25, 28]
+        },
+        {
+          "id": "p10",
+          "name": "Mobile App Testing",
+          "type": "testing",
+          "status": "completed",
+          "priority": "low",
+          "workLogs": [32, 36, 28, 40, 34, 0, 0, 30, 38, 0, 0, 0]
+        }
+      ],
+      "expanded": false,
+      "totalCapacity": 176,
+      "skills": ["Selenium", "Jest", "Cypress", "Performance Testing"]
+    },
+    {
+      "id": "5",
+      "name": "David Kim",
+      "employeeId": "2318",
+      "role": "UI/UX Designer",
+      "unit": "UI/UX Design",
+      "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=32&h=32&fit=crop&crop=face&auto=format",
+      "projects": [
+        {
+          "id": "p11",
+          "name": "Design System",
+          "type": "design",
+          "status": "active",
+          "priority": "high",
+          "workLogs": [44, 48, 40, 52, 46, 0, 0, 50, 42, 48, 52, 45]
+        },
+        {
+          "id": "p12",
+          "name": "User Research",
+          "type": "design",
+          "status": "active",
+          "priority": "medium",
+          "workLogs": [20, 16, 24, 12, 18, 0, 0, 22, 20, 25, 20, 18]
+        }
+      ],
+      "expanded": false,
+      "totalCapacity": 176,
+      "skills": ["Sketch", "Adobe XD", "User Research", "Wireframing"]
+    },
+    {
+      "id": "6",
+      "name": "Lisa Chen",
+      "employeeId": "2319",
+      "role": "Product Manager",
+      "unit": "Product Management",
+      "avatarUrl": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=32&h=32&fit=crop&crop=face&auto=format",
+      "projects": [
+        {
+          "id": "p13",
+          "name": "Product Strategy",
+          "type": "web",
+          "status": "active",
+          "priority": "critical",
+          "workLogs": [36, 40, 32, 44, 38, 0, 0, 42, 35, 40, 45, 38]
+        },
+        {
+          "id": "p14",
+          "name": "Market Analysis",
+          "type": "web",
+          "status": "active",
+          "priority": "medium",
+          "workLogs": [28, 24, 32, 20, 26, 0, 0, 30, 28, 32, 28, 30]
+        },
+        {
+          "id": "p15",
+          "name": "Stakeholder Management",
+          "type": "web",
+          "status": "ongoing",
+          "priority": "high",
+          "workLogs": [16, 20, 12, 24, 18, 0, 0, 15, 22, 20, 18, 22]
+        }
+      ],
+      "expanded": false,
+      "totalCapacity": 176,
+      "skills": ["Product Strategy", "Analytics", "Stakeholder Management", "Agile"]
+    },
+    {
+      "id": "7",
+      "name": "Michael Brown",
+      "employeeId": "2320",
+      "role": "DevOps Engineer",
+      "unit": "DevOps",
+      "avatarUrl": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=32&h=32&fit=crop&crop=face&auto=format",
+      "projects": [
+        {
+          "id": "p16",
+          "name": "CI/CD Pipeline",
+          "type": "backend",
+          "status": "active",
+          "priority": "critical",
+          "workLogs": [64, 68, 60, 72, 66, 0, 0, 70, 62, 68, 75, 65]
+        },
+        {
+          "id": "p17",
+          "name": "Infrastructure Monitoring",
+          "type": "backend",
+          "status": "active",
+          "priority": "high",
+          "workLogs": [40, 36, 44, 32, 38, 0, 0, 42, 40, 45, 38, 42]
+        }
+      ],
+      "expanded": false,
+      "totalCapacity": 176,
+      "skills": ["AWS", "Docker", "Kubernetes", "Jenkins"]
+    },
+    {
+      "id": "8",
+      "name": "Emily Davis",
+      "employeeId": "2321",
+      "role": "Data Analyst",
+      "unit": "Data Analytics",
+      "avatarUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=32&h=32&fit=crop&crop=face&auto=format",
+      "projects": [
+        {
+          "id": "p18",
+          "name": "Business Intelligence Dashboard",
+          "type": "web",
+          "status": "active",
+          "priority": "high",
+          "workLogs": [52, 48, 56, 44, 50, 0, 0, 54, 46, 52, 58, 50]
+        },
+        {
+          "id": "p19",
+          "name": "Data Pipeline Optimization",
+          "type": "backend",
+          "status": "testing",
+          "priority": "medium",
+          "workLogs": [28, 32, 24, 36, 30, 0, 0, 26, 34, 30, 28, 32]
+        }
+      ],
+      "expanded": false,
+      "totalCapacity": 176,
+      "skills": ["Python", "SQL", "Tableau", "Power BI"]
+    }
+  ]
+}

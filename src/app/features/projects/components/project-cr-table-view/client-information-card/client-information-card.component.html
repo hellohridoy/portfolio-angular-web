@@ -1,0 +1,64 @@
+<div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
+  <h3 class="text-base font-bold text-primary-tableNameFontColor">Client Information</h3>
+
+  <div class="mt-4">
+    <div class="text-base font-bold text-primary-primaryFontColor">
+      {{ clientInformation?.clientName || '—' }}
+    </div>
+    <div class="text-slate-500 text-sm font-bold">
+      {{ clientInformation?.clientDescription || '' }}
+    </div>
+    <div class="mt-1 text-slate-500 text-sm font-bold">
+      {{ clientInformation?.clientAddress || '' }}
+    </div>
+
+    @if (websiteUrl) {
+      <a
+        class="mt-2 inline-block text-primary-linkColor text-sm font-bold hover:underline"
+        target="_blank" rel="noopener"
+        [href]="websiteUrl"
+      >
+        {{ clientInformation?.clientWebsite }}
+      </a>
+    }
+  </div>
+
+  <div class="my-4 border-t border-slate-200"></div>
+
+  <div class="text-base font-bold text-primary-tableNameFontColor">Contact Persons</div>
+
+  <!-- Contact Persons list with light separators -->
+  <div class="mt-2">
+    @for (cp of (clientInformation?.contactPersons ?? []); track cp.id; let j = $index) {
+      <div class="py-4" [class.border-t]="j > 0" [class.border-slate-200]="j > 0">
+        <div class="flex items-center gap-3 font-bold">
+          <img
+            ngSrc="assets/svg/user_icon.svg"
+            alt="user"
+            class="w-4 h-4"
+            height="25" width="24"/>
+          <div class="text-primary-primaryFontColor font-bold">{{ cp.name }}</div>
+        </div>
+
+        <!-- Consistent spacing: only space-y-* here -->
+        <div class="mt-2 space-y-2">
+          <div class="flex items-center gap-3">
+            <img ngSrc="assets/svg/phone_icon.svg" alt="phone" class="w-4 h-4" height="25" width="24"/>
+            <span class="text-primary-grey text-sm font-bold">{{ cp.phoneNumber || '—' }}</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <img ngSrc="assets/svg/id_card_icon.svg" alt="designation" class="w-5 h-5" height="25" width="24"/>
+            <span class="text-primary-grey text-sm font-bold">{{ cp.designation || '—' }}</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <img ngSrc="assets/svg/mail_icon.svg" alt="email" class="w-5 h-5" height="25" width="24"/>
+            <a *ngIf="cp.email" [href]="'mailto:' + cp.email" class="text-primary-grey text-sm font-bold hover:underline">{{ cp.email }}</a>
+            <span *ngIf="!cp.email" class="text-primary-grey text-sm font-bold">—</span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

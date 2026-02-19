@@ -1,0 +1,25 @@
+<div class="flex items-center gap-2 rounded-xl bg-white overflow-hidden w-max p-1">
+  <!-- Individual Button -->
+  <button
+    class="button-base"
+    [ngClass]="config.selectedView === 'individual' ? 'button-individual-selected' : 'button-default'"
+    (click)="onViewChange('individual')"
+  >
+    <img [src]="'assets/svg/user.svg'" class="w-5 h-5" alt="Individual Icon" />
+  Individual View
+  </button>
+
+  <!-- Team Button -->
+  <button
+    [title]="!config.canAccessTeamView ? 'You do not have any reportees' : 'View team data'"
+
+    [disabled]="!config.canAccessTeamView"
+    class="button-base"
+    [ngClass]="config.selectedView === 'team' ? 'button-team-selected' : 'button-default'"
+    (click)="onViewChange('team')"
+  >
+    <img [src]="'assets/svg/resource.svg'" class="w-5 h-5" alt="Team Icon" />
+   Team View
+  </button>
+</div>
+

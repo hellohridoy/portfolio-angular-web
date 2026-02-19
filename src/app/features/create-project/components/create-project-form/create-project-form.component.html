@@ -1,0 +1,113 @@
+<app-header></app-header>
+
+<div class="px-6 pb-10">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="py-5">
+      <button
+        class="inline-flex items-center gap-2 text-primaryFontColor hover:text-slate-800"
+        type="button"
+        (click)="goBack()"
+      >
+        <img
+         ngSrc="assets/svg/leftArrow.svg"
+          alt="back"
+          class="w-6 h-6"
+         height="24" width="24"/>
+        <span class="font-bold text-primary-primaryFontColor text-xl">Create Project</span>
+      </button>
+    </div>
+
+    <!-- Stepper (Reusable) -->
+    <div class="flex justify-center py-4">
+      <app-stepper
+        class="w-full max-w-5xl px-4 sm:px-6 lg:px-0"
+        [steps]="steps"
+        [currentStep]="currentStep"
+        (stepChange)="onStepChange($event)"
+      ></app-stepper>
+    </div>
+
+
+    <!-- Step Content -->
+    <div class="py-6">
+      @switch (currentStep) {
+        @case (0) {
+          <app-project-information></app-project-information>
+        }
+        @case (1) {
+          <app-client-information></app-client-information>
+        }
+        @case (2) {
+          <app-key-individuals></app-key-individuals>
+        }
+        @case (3) {
+          <app-team-assignment></app-team-assignment>
+        }
+        @case (4) {
+          <app-timeline-milestone></app-timeline-milestone>
+        }
+        @case (5) {
+          <app-project-review></app-project-review>
+        }
+        @default {
+          <div>Unknown step</div>
+        }
+      }
+    </div>
+
+
+    <!-- Footer Navigation -->
+    <div class="flex justify-between  py-4  max-w-5xl mx-auto">
+
+      <!-- Previous Button -->
+      <app-primary-button
+        [config]="{
+      type: 'button',
+      disabled: currentStep === 0,
+      widthClass: 'w-32',
+      iconLeft: 'assets/svg/left_arrow_icon.svg',
+      label: 'Previous',
+      textColor:'text-[#64748B]',
+      extraClasses: 'bg-white font-bold px-5 py-2',
+      fontSize:'16px',
+    }"
+        (onClick)="prevStep()"
+      ></app-primary-button>
+
+      <!-- Next or Submit Button -->
+      <ng-container *ngIf="currentStep < steps.length - 1; else submitBtn">
+        <app-primary-button
+          [config]="{
+        type: 'button',
+        widthClass: 'w-32',
+        label: 'Save & Next',
+        iconRight: 'assets/svg/arrow_right_icon.svg',
+        extraClasses:'font-bold px-5 py-2'
+
+      }"
+          (onClick)="nextStep()"
+        ></app-primary-button>
+      </ng-container>
+
+      <ng-template #submitBtn>
+        <app-primary-button
+          [config]="{
+        type: 'button',
+        widthClass: 'w-32',
+        label: 'Create Project',
+
+      }"
+          (onClick)="submitProject()"
+        ></app-primary-button>
+      </ng-template>
+
+    </div>
+
+  </div>
+  <app-successful-project-create-modal
+    [show]="showCreateProjectSuccessModal"
+    (onClose)="onCreateProjectModalClose()"
+  >
+  </app-successful-project-create-modal>
+</div>

@@ -1,0 +1,58 @@
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+.project-name-cell {
+  white-space: normal !important;
+  overflow: visible !important;
+  height: auto !important;
+}
+
+.project-name-wrapper {
+  display: block;
+  white-space: normal !important;
+  overflow: visible !important;
+  height: auto !important;
+  line-height: 1.3;
+}
+
+.timesheet-scroll-x {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.timesheet-scroll-x::-webkit-scrollbar {
+  height: 0;
+  width: 0;
+}
+
+.timesheet-scrollbar-wrap {
+  padding-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.timesheet-scrollbar-track {
+  width: min(420px, 52%);
+  height: 16px;
+  border-radius: 9999px;
+  background: #d4deea;
+  position: relative;
+}
+
+.timesheet-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 9999px;
+  background: #b6c4d3;
+  cursor: grab;
+}
+
+.timesheet-scrollbar-thumb:active {
+  cursor: grabbing;
+}

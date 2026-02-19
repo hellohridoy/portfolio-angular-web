@@ -1,0 +1,28 @@
+<div class="layout-bg"></div>
+<div class="app-shell">
+  <header class="topbar glass-card">
+    <div class="brand-wrap">
+      <span class="brand-mark">RH</span>
+      <div>
+        <div class="brand">Ridoy Hossain</div>
+        <p>Software Engineer</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">Homepage</a>
+      <a href="#profile">Profile</a>
+      <a href="#services">Services & Skill</a>
+      <a href="#projects">Project</a>
+      <a href="#blog">Blog</a>
+    </nav>
+
+    <button type="button" class="hire-btn" (click)="downloadCv()">
+      Download CV
+    </button>
+  </header>
+
+  <main [@routeFade]="getRouteAnimationState()">
+    <router-outlet></router-outlet>
+  </main>
+</div>

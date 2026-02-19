@@ -1,0 +1,55 @@
+<div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
+  <h3 class="text-base font-bold text-primary-tableNameFontColor">
+    {{ config?.title || 'Key Individuals' }}
+  </h3>
+
+  <div class="mt-4 space-y-4">
+    <div>
+      <div class="text-primary-grey text-sm font-bold">Capture Manager</div>
+      <div class="text-base font-bold text-primary-primaryFontColor mt-1">
+        {{ config?.captureManager?.name || '—' }}
+        @if (hasPin(config?.captureManager)) { <span> - {{ config?.captureManager?.pin }}</span> }
+      </div>
+    </div>
+
+    <div>
+      <div class="text-primary-grey text-sm font-bold">Project Manager</div>
+      <div class="text-base font-bold text-primary-primaryFontColor mt-1">
+        {{ config?.projectManager?.name || '—' }}
+        @if (hasPin(config?.projectManager)) { <span> - {{ config?.projectManager?.pin }}</span> }
+      </div>
+    </div>
+
+    <div>
+      <div class="text-primary-grey text-sm font-bold">Delivery Manager</div>
+      <div class="text-base font-bold text-primary-primaryFontColor mt-1">
+        {{ config?.deliveryManager?.name || '—' }}
+        @if (hasPin(config?.deliveryManager)) { <span> - {{ config?.deliveryManager?.pin }}</span> }
+      </div>
+    </div>
+
+    <div>
+      <div class="text-primary-grey text-sm font-bold">BA Lead</div>
+      <div class="text-base font-bold text-primary-primaryFontColor mt-1">
+        {{ config?.baLead?.name || '—' }}
+        @if (hasPin(config?.baLead)) { <span> - {{ config?.baLead?.pin }}</span> }
+      </div>
+    </div>
+
+    <div>
+      <div class="text-primary-grey text-sm font-bold">Tech Lead</div>
+      <div class="text-base font-bold text-primary-primaryFontColor mt-1">
+        {{ config?.techLead?.name || '—' }}
+        @if (hasPin(config?.techLead)) { <span> - {{ config?.techLead?.pin }}</span> }
+      </div>
+    </div>
+
+    <div>
+      <div class="text-primary-grey text-sm font-bold">OA Lead</div>
+      <div class="text-base font-bold text-primary-primaryFontColor mt-1">
+        {{ config?.oaLead?.name || '—' }}
+        @if (hasPin(config?.oaLead)) { <span> - {{ config?.oaLead?.pin }}</span> }
+      </div>
+    </div>
+  </div>
+</div>

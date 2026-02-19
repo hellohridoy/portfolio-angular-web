@@ -1,0 +1,173 @@
+<app-modal [config]="modalConfig" (onClose)="handleClose()">
+
+  <form [formGroup]="workLogForm" (ngSubmit)="handleSubmit()" class="flex flex-col h-full">
+
+    <div class="px-6 py-4 space-y-6">
+
+      <!-- Date and Time Row -->
+      <div class="flex flex-col md:flex-row gap-6">
+        <!-- Date -->
+        <div class="flex-1">
+          <label class="block text-sm font-bold text-[#1C1A26] mb-2">
+            Date<span class="text-red-500">*</span>
+          </label>
+          <div class="relative">
+            <input type="date" formControlName="date"
+              class="w-full pl-4 pr-10 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-purple-500 text-gray-700 bg-white"
+              [class.border-red-500]="isFieldInvalid('date')" />
+            <div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none text-gray-400">
+              <!-- Calendar Icon (using simple SVG path or img if available, assuming text input date has browser icon, but design shows specific icon. Using SVG for reliability) -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+          </div>
+          <div *ngIf="isFieldInvalid('date')" class="text-red-500 text-xs mt-1">
+            {{ getFieldError('date') }}
+          </div>
+        </div>
+
+        <!-- Time Spent -->
+        <div class="flex-1">
+          <label class="block text-sm font-bold text-[#1C1A26] mb-2">
+            Time Spent<span class="text-red-500">*</span>
+          </label>
+          <div class="relative">
+            <input type="number" step="0.5" formControlName="timeSpent" placeholder="0h 0m"
+              class="w-full pl-4 pr-10 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-purple-500 text-gray-700 bg-white placeholder-gray-400"
+              [class.border-red-500]="isFieldInvalid('timeSpent')" />
+            <div class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none">
+              <!-- Clock Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+          <div *ngIf="isFieldInvalid('timeSpent')" class="text-red-500 text-xs mt-1">
+            {{ getFieldError('timeSpent') }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="relative">
+        <label class="block text-sm font-bold text-[#1C1A26] mb-2">
+          Projects<span class="text-red-500">*</span>
+        </label>
+
+        <div class="relative">
+          <div *ngIf="selectedProject"
+            class="w-full flex items-center justify-between px-4 py-2.5 border border-gray-200 rounded-xl bg-white cursor-pointer group"
+            (click)="removeProject()">
+            <span class="text-gray-700">{{ selectedProject.jira_project_name || selectedProject.name }}</span>
+            <span class="text-gray-400 group-hover:text-red-500 transition-colors">×</span>
+          </div>
+
+          <input *ngIf="!selectedProject" type="text" [(ngModel)]="projectSearchTerm"
+            [ngModelOptions]="{standalone: true}" (focus)="onProjectSearchFocus()" (input)="filterProjects()"
+            class="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-purple-500 text-gray-700 bg-white cursor-pointer"
+            [class.border-red-500]="isFieldInvalid('project')" />
+          <div *ngIf="!selectedProject"
+            class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none text-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+
+          <!-- Dropdown -->
+          <div *ngIf="showProjectDropdown && !isLoadingProjects && !selectedProject"
+            class="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg max-h-60 overflow-auto">
+            <div *ngFor="let project of filteredProjects" (click)="selectProject(project)"
+              class="px-4 py-2.5 hover:bg-gray-50 cursor-pointer">
+              <div class="font-medium text-[#1C1A26]">
+                {{ project.jira_project_name || project.name }}
+              </div>
+              <div class="text-xs text-gray-500">
+                {{ project.jira_project_key }}
+              </div>
+            </div>
+            <div *ngIf="filteredProjects.length === 0" class="px-4 py-2.5 text-gray-500 text-sm">
+              No projects found
+            </div>
+          </div>
+        </div>
+        <div *ngIf="isFieldInvalid('project')" class="text-red-500 text-xs mt-1">
+          {{ getFieldError('project') }}
+        </div>
+      </div>
+
+      <!-- Category -->
+      <div class="relative">
+        <label class="block text-sm font-bold text-[#1C1A26] mb-2">
+          Category<span class="text-red-500">*</span>
+        </label>
+
+        <div class="relative">
+          <div *ngIf="selectedWorkLogCategory"
+            class="w-full flex items-center justify-between px-4 py-2.5 border border-gray-200 rounded-xl bg-white cursor-pointer group"
+            (click)="removeWorkLogCategory()">
+            <span class="text-gray-700">{{ selectedWorkLogCategory.name }}</span>
+            <span class="text-gray-400 group-hover:text-red-500 transition-colors">×</span>
+          </div>
+
+          <input *ngIf="!selectedWorkLogCategory" type="text" [(ngModel)]="workLogCategorySearchTerm"
+            [ngModelOptions]="{standalone: true}" (focus)="onWorkLogCategorySearchFocus()"
+            (input)="filterWorkLogCategories()"
+            class="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-purple-500 text-gray-700 bg-white cursor-pointer"
+            [class.border-red-500]="isFieldInvalid('workLogCategory')" />
+          <div *ngIf="!selectedWorkLogCategory"
+            class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none text-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+
+          <!-- Dropdown -->
+          <div *ngIf="showWorkLogCategoryDropdown && !isLoadingWorkLogCategories && !selectedWorkLogCategory"
+            class="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg max-h-60 overflow-auto">
+            <div *ngFor="let category of filteredWorkLogCategories" (click)="selectWorkLogCategory(category)"
+              class="px-4 py-2.5 hover:bg-gray-50 cursor-pointer">
+              <div class="font-medium text-[#1C1A26]">{{ category.name }}</div>
+            </div>
+            <div *ngIf="filteredWorkLogCategories.length === 0" class="px-4 py-2.5 text-gray-500 text-sm">
+              No categories found
+            </div>
+          </div>
+        </div>
+        <div *ngIf="isFieldInvalid('workLogCategory')" class="text-red-500 text-xs mt-1">
+          {{ getFieldError('workLogCategory') }}
+        </div>
+      </div>
+
+
+      <!-- Work Description -->
+      <div class="flex-1 flex flex-col min-h-0">
+        <label class="block text-sm font-bold text-[#1C1A26] mb-2">
+          Work Description <span class="text-red-500">*</span>
+        </label>
+        <textarea formControlName="description" rows="4"
+          class="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-purple-500 text-gray-700 resize-none flex-1"
+          [class.border-red-500]="isFieldInvalid('description')"></textarea>
+        <div *ngIf="isFieldInvalid('description')" class="text-red-500 text-xs mt-1">
+          {{ getFieldError('description') }}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Background for footer section to match design -->
+    <div class="mt-auto min-h-[80px] px-6 select-none flex items-center justify-end bg-[#F5EFFC] rounded-b-[16px]">
+      <button type="submit" [disabled]="!isFormValid"
+        class="px-8 py-2.5 bg-[#8B5CF6] text-white font-bold rounded-full hover:bg-[#7C3AED] transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed shadow-sm">
+        Add
+      </button>
+    </div>
+
+  </form>
+</app-modal>

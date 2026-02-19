@@ -1,0 +1,43 @@
+<div [class]="wrapperClass">
+  @if(label){
+  <label class="block text-titleColor text-headingSize font-medium mb-2 leading-tight">
+    {{ label }} @if(required){
+    <span class="text-[#E11D48]">*</span>
+  }
+  </label>
+  }
+
+  <!-- Simple clickable date picker widget -->
+  <div
+    class="relative border border-gray-300 bg-white flex items-center cursor-pointer transition hover:border-gray-400"
+    [class.opacity-60]="disabled"
+    [class.cursor-not-allowed]="disabled"
+    [style.border-radius.px]="borderRadius"
+    [style.color]="textColor"
+    (click)="onWidgetClick()"
+  >
+    <!-- SVG Icon on center left -->
+    <div class="flex items-center justify-center w-10 h-10 ml-3">
+      <img [src]="iconSvgPath" alt="" class="w-5 h-5" />
+    </div>
+
+    <!-- Title/Display text -->
+    <span class="flex-1 px-3 py-3 text-sm font-medium truncate">
+      {{ displayText }}
+    </span>
+
+    <!-- Hidden native date input -->
+    <input
+      #dateInput
+      type="date"
+      class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+      [attr.min]="min || null"
+      [attr.max]="max || null"
+      [disabled]="disabled"
+      [value]="value || ''"
+      (input)="handleInput($event)"
+      (change)="handleInput($event)"
+      (blur)="handleBlur()"
+    />
+  </div>
+</div>

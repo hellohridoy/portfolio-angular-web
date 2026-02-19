@@ -1,0 +1,129 @@
+<app-modal
+  (onClose)="handleModalClose()"
+  [config]="modalConfig">
+  <!-- Fixed header section -->
+  <div class="flex items-center justify-between mb-3 flex-shrink-0 min-w-4xl">
+    <div>
+      <div class="flex items-center gap-2 text-[#0F172A] font-bold mb-2">
+        <img alt="" height="21" ngSrc="assets/svg/calendar.svg" width="20">
+        <span>{{ workLogData.date }}</span>
+      </div>
+      <div class="flex items-center gap-4 text-sm text-[#4B5563] font-[500] mb-4">
+        <span>{{ workLogData.logsRecorded || '0 logs recorded' }}</span>
+        <span class="px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#0F172A] text-[12px] font-bold">
+            Total Logged: {{ workLogData.totalLogged || '0h 0m' }}
+          </span>
+      </div>
+    </div>
+    <app-primary-button
+      (onClick)="openAddWorkLogModal()"
+      [config]="{
+          label:'Add Work Log',
+          fontSize:'14px',
+          fontWeight:'700',
+          iconLeft:'assets/svg/plus.svg',
+          textColor:'text-white'
+        }">
+    </app-primary-button>
+  </div>
+
+  <!-- Scrollable content section -->
+  <div class="flex-1 overflow-y-auto">
+    <!-- Empty State -->
+    @if (!workLogData.sections || workLogData.sections.length === 0) {
+      <div class="flex flex-col items-center justify-center py-1 px-4">
+        <div class="w-16 h-16 mb-4 rounded-full bg-[#F1F5F9] flex items-center justify-center">
+          <img alt="" class="w-8 h-8 opacity-40" src="assets/svg/calendar.svg">
+        </div>
+        <h3 class="text-[#0F172A] font-bold text-[18px] mb-2">No Work Logs Found</h3>
+        <p class="text-[#64748B] text-[14px] text-center mb-6">
+          You haven't logged any work for this date yet. Start tracking your work by adding your first log entry.
+        </p>
+        <app-primary-button
+          (onClick)="openAddWorkLogModal()"
+          [config]="{
+              label:'Add Your First Log',
+              fontSize:'14px',
+              fontWeight:'700',
+              iconLeft:'assets/svg/plus.svg',
+              textColor:'text-white'
+            }">
+        </app-primary-button>
+      </div>
+    }
+
+    <!-- Work Log Sections -->
+    @else {
+      <div class="space-y-8 mt-6 max-h-[calc(100vh-50vh)]">
+        @for (section of workLogData.sections; track section.title) {
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <h2 class="text-lg font-semibold text-text-light">{{ section.title }}</h2>
+              <span
+                class="bg-violet-100 text-violet-600 text-sm font-bold w-7 h-7 flex items-center justify-center rounded-full">
+        {{ section.count }}
+      </span>
+            </div>
+
+            <div class="border-border-light space-y-4">
+              @for (entry of section.entries; track entry.id) {
+                <div class="bg-white p-5 rounded-lg border border-border-light">
+                  <div class="flex justify-between items-start mb-2">
+                    <div>
+                      <!-- Dynamic Title -->
+                      <h3 class="font-bold text-text-light">{{ entry.title }}</h3>
+
+                      <!-- Chips -->
+                      <div class="flex items-center gap-2 mt-2 flex-wrap">
+                        <!-- If JIRA Ticket -->
+                        @if (entry.jiraTicket) {
+                          <span
+                            class="text-xs font-semibold flex items-center gap-1.5 text-indigo-600 border border-indigo-200 bg-indigo-50 px-2 py-1 rounded-full">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12.003 2c-5.522 0-10 4.478-10 10s4.478 10 10 10 10-4.478 10-10-4.478-10-10-10zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.135-11.332l-3.235 3.234 1.414 1.414 1.821-1.821 3.568 3.569 1.414-1.414-4.982-4.982z">
+                  </path>
+                </svg>
+                            {{ entry.jiraTicket }}
+              </span>
+                        } @else {
+                          <!-- If TYPE only -->
+                          @if (entry.type) {
+                            <span
+                              class="text-xs font-semibold text-subtext-light border border-border-light px-2 py-1 rounded-md uppercase">
+                {{ entry.type }}
+              </span>
+                          }
+                          <!-- Category chip from chip config -->
+                          <app-chip [config]="getChipConfig(entry.category, entry.categoryColor)"></app-chip>
+                        }
+                      </div>
+                    </div>
+
+                    <!-- Duration: YOU DIDN’T PROVIDE THIS IN OLD DESIGN, SO USING entry.duration IF EXISTS -->
+                    <span class="text-sm text-subtext-light font-medium flex-shrink-0">
+            {{ entry.duration || '0H 0M' }}
+          </span>
+                  </div>
+
+                  <!-- Description -->
+                  <p class="text-subtext-light text-sm leading-relaxed">
+                    {{ entry.description }}
+                  </p>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+</app-modal>
+
+<!-- Add Work Log Modal - FIXED: Added (onWorkLogAdded) event binding -->
+<app-add-work-log-modal
+  (onClose)="handleAddWorkLogClose()"
+  (onWorkLogAdded)="onAddWorkLogModalWorkLogAdded($event)"
+  [show]="showAddWorkLogModal">
+</app-add-work-log-modal>

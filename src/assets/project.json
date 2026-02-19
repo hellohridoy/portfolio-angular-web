@@ -1,0 +1,43 @@
+{
+  "projects": [
+    {
+      "id": "p1",
+      "name": "Microfinance Mobile App",
+      "description": "A comprehensive mobile banking solution for microfinance institutions",
+      "type": "mobile",
+      "status": "active",
+      "priority": "high",
+      "startDate": "2024-01-15",
+      "endDate": "2025-06-30",
+      "budget": 250000,
+      "client": "MicroBank Ltd",
+      "technologies": ["React Native", "Node.js", "MongoDB", "AWS"]
+    },
+    {
+      "id": "p2",
+      "name": "Client Portal Enhancement",
+      "description": "Modernizing the existing client portal with new features and improved UX",
+      "type": "web",
+      "status": "active",
+      "priority": "medium",
+      "startDate": "2024-02-01",
+      "endDate": "2025-04-15",
+      "budget": 180000,
+      "client": "TechCorp Inc",
+      "technologies": ["Angular", "TypeScript", "PostgreSQL", "Azure"]
+    },
+    {
+      "id": "p3",
+      "name": "BRAC Banking Mobile App",
+      "description": "Complete mobile banking solution for BRAC Bank customers",
+      "type": "mobile",
+      "status": "completed",
+      "priority": "low",
+      "startDate": "2023-10-01",
+      "endDate": "2024-08-31",
+      "budget": 320000,
+      "client": "BRAC Bank",
+      "technologies": ["Flutter", "Dart", "Firebase", "GCP"]
+    }
+  ]
+}

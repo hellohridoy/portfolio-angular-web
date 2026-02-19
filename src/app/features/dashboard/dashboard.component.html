@@ -1,0 +1,76 @@
+<main class="flex-1 overflow-auto">
+  @if (showHeader) {
+    <app-dashboard-header
+      [config]="headerConfig"
+      [canAccessTeamView]="haseReportees"
+      (viewChange)="onHeaderViewChange($event)">
+    </app-dashboard-header>
+  }
+
+  <!-- Loading State -->
+  @if (isLoading) {
+    <div class="flex justify-center items-center py-12">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+      <span class="ml-3 text-gray-600">Loading dashboard data...</span>
+    </div>
+  }
+
+  <!-- Individual View -->
+  @if(!isLoading && selectedView === 'individual'){
+    <div>
+      <app-title-with-button></app-title-with-button>
+
+      <!-- Stat Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 md:gap-y-0 gap-y-4 gap-x-6 items-stretch my-5">
+        <app-dashboard-statistic-card [config]="allocationCardConfig" class="h-full"></app-dashboard-statistic-card>
+        <app-dashboard-statistic-card [config]="hoursCardConfig" class="h-full"></app-dashboard-statistic-card>
+        <app-dashboard-statistic-card [config]="utilizationCardConfig" class="h-full"></app-dashboard-statistic-card>
+      </div>
+
+      <!-- Project Summary Table -->
+      <div class="rounded-3xl border border-[#EAEAEA] p-8 bg-white shadow-[0_0_16px_rgba(0,0,0,0.08)] my-5">
+        <p><app-title [config]="titleConfig"></app-title></p>
+        <app-data-table [config]="ProjectSummaryTableConfig"></app-data-table>
+      </div>
+
+      <!-- Timesheet Component -->
+      <app-timesheet
+        [dateRange]="{ startDate: currentStartDate, endDate: currentEndDate }"
+        [email]="userEmail">
+      </app-timesheet>
+    </div>
+  }
+
+  <!-- Team View -->
+  @if(!isLoading && selectedView === 'team'){
+    <div>
+      <app-title-with-button></app-title-with-button>
+
+      <!-- Stat Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 md:gap-y-0 gap-y-4 gap-x-6 items-stretch my-5">
+        <app-dashboard-statistic-card [config]="allocationCardConfig" class="h-full"></app-dashboard-statistic-card>
+        <app-dashboard-statistic-card [config]="hoursCardConfig" class="h-full"></app-dashboard-statistic-card>
+        <app-dashboard-statistic-card [config]="utilizationCardConfig" class="h-full"></app-dashboard-statistic-card>
+      </div>
+
+      <!-- Project Involvement Table -->
+      <div class="rounded-3xl border border-[#EAEAEA] p-8 bg-white shadow-[0_0_16px_rgba(0,0,0,0.08)] my-5">
+        <p><app-title [config]="involvementConfig"></app-title></p>
+        <app-data-table [config]="ProjectInvolvetnentTableConfig"></app-data-table>
+      </div>
+
+      <!-- Capacity Distribution Table -->
+      <div class="rounded-3xl border border-[#EAEAEA] p-8 bg-white shadow-[0_0_16px_rgba(0,0,0,0.08)] my-5">
+        <p><app-title [config]="distributionConfig"></app-title></p>
+        <app-data-table [config]="CapacityDistributionTableConfig"></app-data-table>
+      </div>
+
+      <!-- Resource Overview -->
+      <app-resource-overview
+        [reporteesCount]="totalReportees"
+        [capacityDistributionData]="capacityDistributionData">
+      </app-resource-overview>
+    </div>
+  }
+
+</main>

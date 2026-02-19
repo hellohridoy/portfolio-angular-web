@@ -1,0 +1,30 @@
+
+<div><app-title [config]="titleConfig"></app-title></div>
+
+<div class="rounded-3xl border border-[#EAEAEA] p-8 bg-white my-5">
+  <div class="flex justify-between">
+    <h3 class="text-[#0F172A] font-bold text-[16px]">Resource List</h3>
+    <app-primary-button
+      [config]="addResourceButtonConfig"
+      (onClick)="handleModalAction()">
+    </app-primary-button>
+  </div>
+
+  <div class="mt-6">
+    <ng-container *ngIf="assignedResources.length > 0; else emptyState">
+      <app-data-table
+        [config]="tableConfig"
+        (actionClicked)="onActionClick($event)">
+      </app-data-table>
+    </ng-container>
+    <ng-template #emptyState>
+      <app-no-data [config]="noDataConfig"></app-no-data>
+    </ng-template>
+  </div>
+</div>
+
+<app-add-resource-modal
+  [show]="showResourceModal"
+  (onClose)="handleAddWorkLogClose()"
+  (onAction)="handleResourceSelected($event)">
+</app-add-resource-modal>

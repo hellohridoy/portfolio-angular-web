@@ -1,0 +1,59 @@
+<div>
+  <!-- Top section -->
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-xl font-bold text-primary-primaryFontColor">Approval</h1>
+    <app-reusable-button
+      [config]="approvalHistoryButtonConfig"
+      (onTap)="onApprovalHistoryClick()">
+    </app-reusable-button>
+  </div>
+
+  <!-- Tabs -->
+  <nav class="relative mb-4">
+    <!-- gray baseline -->
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gray-200"></div>
+
+    <div class="flex gap-8 -mb-px">
+      <!-- Allocation Update -->
+      <button
+        (click)="setActiveTab('allocation_update')"
+        [class.text-primary-selectedRadioButtonColor]="activeTab === 'allocation_update'"
+        [class.text-primary-projectsFontColor]="activeTab !== 'allocation_update'"
+        class="relative py-3 text-sm font-bold hover:text-primary-selectedRadioButtonColor"
+      >
+        Allocation Updates(4)
+        <span
+          class="pointer-events-none absolute bottom-0 left-0 right-0 h-0.5 w-full rounded bg-primary-selectedRadioButtonColor transition-opacity duration-200"
+          [class.opacity-100]="activeTab === 'allocation_update'"
+          [class.opacity-0]="activeTab !== 'allocation_update'"
+        ></span>
+      </button>
+
+      <!-- Resource Assigning -->
+      <button
+        (click)="setActiveTab('resource_assigning')"
+        [class.text-primary-selectedRadioButtonColor]="activeTab === 'resource_assigning'"
+        [class.text-primary-projectsFontColor]="activeTab !== 'resource_assigning'"
+        class="relative py-3 text-sm font-bold hover:text-primary-selectedRadioButtonColor"
+      >
+        Project Resource Assigning (5)
+        <span
+          class="pointer-events-none absolute bottom-0 left-0 right-0 h-0.5 w-full rounded bg-primary-selectedRadioButtonColor transition-opacity duration-200"
+          [class.opacity-100]="activeTab === 'resource_assigning'"
+          [class.opacity-0]="activeTab !== 'resource_assigning'"
+        ></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- Tab Content -->
+  <div class="tab-content">
+    @if (activeTab === 'allocation_update') {
+      <app-allocation-update></app-allocation-update>
+    }
+    @if (activeTab === 'resource_assigning') {
+      <app-resource-assigning></app-resource-assigning>
+    }
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="flex gap-4 border-b-2 mb-4">
+  @for (tab of tabs; track tab.value) {
+    <button
+      class="tab-base"
+      [ngClass]="selected === tab.value ? 'tab-selected' : 'tab-default'"
+      (click)="selectTab(tab.value)"
+    >
+      {{ tab.label }}
+    </button>
+  }
+</div>

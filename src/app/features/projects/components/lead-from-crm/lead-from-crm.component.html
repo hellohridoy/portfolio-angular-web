@@ -1,0 +1,32 @@
+<!-- Outer white card -->
+<div class="mt-4 rounded-2xl bg-white border border-gray-200 shadow-sm">
+
+  <!-- Card header: title + search -->
+  <div class="flex items-center justify-between gap-4 px-6 py-4">
+    <app-title [config]="crmTitleConfig"></app-title>
+
+    <!-- Search -->
+    <div class="relative w-full sm:w-72">
+      <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.6 3.6a7.5 7.5 0 0013.05 13.05z"/>
+      </svg>
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()"
+        placeholder="Search"
+        class="w-full rounded-lg border border-gray-300 pl-10 pr-3 py-2 text-sm
+               placeholder-gray-400 focus:ring-2 focus:ring-primary/40 focus:border-primary"
+      />
+    </div>
+  </div>
+
+  <!--Table -->
+  <div class="px-6 pb-6">
+    <app-data-table
+      [config]="crmProjectTableConfig"
+      (rowClicked)="onRowClick($event)">
+    </app-data-table>
+  </div>
+</div>

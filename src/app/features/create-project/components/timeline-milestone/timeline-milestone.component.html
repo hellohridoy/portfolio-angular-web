@@ -1,0 +1,40 @@
+<div><app-title [config]="titleConfig"></app-title></div>
+<div class="rounded-3xl border border-[#EAEAEA] p-8 bg-white">
+<h3 class="text-[#0F172A] text-bold tracking-tight mb-5">Timeline</h3>
+  <form class="flex flex-col gap-3" [formGroup]="filterForm">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <app-date-input label="Tentative Start Date"  placeholder="DD.MM.YY" formControlName="tentativeStartDate"></app-date-input>
+      <app-date-input label="Tentative End Date"  placeholder="DD.MM.YY" formControlName="tentativeEndDate"></app-date-input>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+      <app-date-input label="Actual Start Date"  placeholder="DD.MM.YY" formControlName="actualStartDate"></app-date-input>
+      <app-date-input label="Actual End Date"  placeholder="DD.MM.YY" formControlName="actualEndDate"></app-date-input>
+    </div>
+  </form>
+</div>
+<div class="rounded-3xl border border-[#EAEAEA] p-8 bg-white  my-5">
+  <div class="flex justify-between">
+    <h3 class="text-[#0F172A] text-bold tracking-tight">Milestones</h3>
+    <app-primary-button
+      [config]="addMilestoneButtonConfig"
+      (onClick)="handleModalAction()">
+    </app-primary-button>
+  </div>
+    @if (milestones().length === 0) {
+        <app-no-data [config]="noDataConfig"></app-no-data>
+    } @else {
+        <div class="space-y-4 my-5">
+            @for (milestone of milestones(); track milestone.id) {
+                <app-timeline-card [milestone]="milestone"></app-timeline-card>
+            }
+        </div>
+    }
+
+    <app-add-milestone
+            [show]="showWorkLogModal"
+            (onClose)="onWorkLogModalClose()"
+            (onAddWorkLog)="onAddWorkLog($event)">
+    </app-add-milestone>
+
+</div>
+

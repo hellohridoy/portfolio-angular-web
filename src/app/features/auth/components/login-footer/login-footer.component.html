@@ -1,0 +1,25 @@
+<footer [class]="footerClasses">
+  <div class="flex justify-center items-center space-x-2">
+    <p class="mb-0">© {{ currentYear }} {{ companyName }} All rights reserved.</p>
+
+    @if (showTerms) {
+      <a
+        href="#"
+        class="text-blue-600 hover:text-blue-800 transition-colors duration-200">
+        Terms & Conditions
+      </a>
+    }
+
+    @if (showTerms && showPrivacy) {
+      <span class="text-gray-300">|</span>
+    }
+
+    @if (showPrivacy) {
+      <a
+        href="#"
+        class="text-blue-600 hover:text-blue-800 transition-colors duration-200">
+        Privacy & Policy
+      </a>
+    }
+  </div>
+</footer>

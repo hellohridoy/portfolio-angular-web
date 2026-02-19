@@ -1,0 +1,48 @@
+<app-modal
+[config]="addPeople"
+(onClose)="handleModalClose()"
+(onAction)="handleSubmit()">
+  <form [formGroup]="addPeopleForm" class="space-y-6">
+    <app-text-box
+      formControlName="name"
+    [config]="{
+    label:'Name',
+    type:'text',
+    rows:1
+    }">
+    </app-text-box>
+    <div class="mt-1"> </div>
+    <app-text-box
+      formControlName="Designation"
+      [config]="{
+    label:'Designation',
+    type:'text',
+    rows:1
+    }">
+    </app-text-box>
+
+
+    <div class="mt-1"> </div>
+
+    <app-text-box
+      formControlName="number"
+      [config]="{
+    label:'Phone Number',
+    type:'text',
+    rows:1
+    }">
+    </app-text-box>
+
+    <div class="mt-1"> </div>
+
+    <app-text-box
+      formControlName="email"
+      [config]="{
+    label:'Email',
+    type:'email',
+    rows:1
+    }">
+    </app-text-box>
+
+  </form>
+</app-modal>

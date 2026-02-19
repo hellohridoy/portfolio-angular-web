@@ -1,0 +1,12 @@
+<div class="flex items-center mb-2">
+  @if (config.icon) {
+    <button (click)="onIconClick()">
+      <img [src]="config.icon" alt="" class="shrink-0 mr-2 cursor-pointer" />
+    </button>
+  }
+  <h1 [style.color]="config.color" class="font-bold">
+    {{ config.title }}
+  </h1>
+</div>
+
+

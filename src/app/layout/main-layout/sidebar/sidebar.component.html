@@ -1,0 +1,153 @@
+<aside class="h-screen bg-white border-r border-gray-200 flex flex-col transition-all duration-300 fixed md:relative z-50 md:z-auto"
+       [ngClass]="!collapsed ? ['w-[45%]', 'md:w-64'] : ['w-16']">
+
+  <div class="relative flex items-center justify-center"
+       [ngClass]="!collapsed ? ['h-20', 'px-6', 'py-6'] : ['h-16', 'px-2', 'py-3']">
+    @if (!collapsed) {
+      <img ngSrc="assets/svg/Logo.svg" alt="Logo" height="80" width="170">
+    } @else {
+      <img ngSrc="assets/svg/logo_1.svg" alt="Logo" class="w-8 h-8" height="38" width="39">
+    }
+
+    <button
+      (click)="toggleCollapse()"
+      class="absolute -right-3 bg-white border border-gray-300 rounded-full p-1.5 shadow-sm hover:shadow-md transition-shadow"
+      [style.top]="collapsed ? '12px' : '24px'"
+      title="Toggle Sidebar"
+    >
+      <svg class="w-4 h-4 text-gray-600 transition-transform duration-300"
+           [class.rotate-180]="collapsed"
+           fill="none"
+           stroke="currentColor"
+           viewBox="0 0 24 24">
+        <polyline points="15,18 9,12 15,6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <div class="flex justify-center"
+       [ngClass]="!collapsed ? ['px-6, mb-6'] : ['px-2 ,mb-4']">
+    @if (!collapsed) {
+      <app-primary-button
+        [config]="{
+        label: 'Add Work Log',
+        iconLeft: 'assets/svg/work-log.svg',
+        textColor: 'text-white',
+        fontSize:'16px',
+        fontWeight:'700',
+        block: true
+      }"
+        (onClick)="addWorkLog()">
+      </app-primary-button>
+    } @else {
+      <button
+        (click)="addWorkLog()"
+        class="w-10 h-10 bg-purple-600 hover:bg-purple-700 text-white rounded-full transition-colors flex items-center justify-center"
+        title="Add Work Log"
+      >
+        <img ngSrc="assets/svg/work-log.svg" alt="" height="18" width="17">
+      </button>
+    }
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex-1 overflow-y-auto mt-6">
+    <ul>
+      @for (item of navItems; track item.route;) {
+        <li>
+          <a [routerLink]="item.route"
+             routerLinkActive="active-link"
+             #rla="routerLinkActive"
+             class="cursor-pointer flex items-center py-3 relative transition-colors"
+             [class.justify-center]="collapsed"
+             [title]="item.label">
+
+            @if (rla.isActive && !collapsed) {
+              <span class="absolute left-0 top-0 h-full w-1 bg-primary"></span>
+            }
+
+            <div class="w-5 h-5 transition-all duration-200"
+                 [ngClass]="{
+                   'ml-4 mr-3': !collapsed,
+                   'mx-auto': collapsed,
+                   'bg-primary': rla.isActive,
+                   'bg-gray-600': !rla.isActive
+                 }"
+                 [style.mask]="'url(' + item.icon + ') no-repeat center'"
+                 [style.webkitMask]="'url(' + item.icon + ') no-repeat center'"
+                 style="mask-size: contain; -webkit-mask-size: contain;">
+            </div>
+
+            @if (!collapsed) {
+              <span class="text-[14px] font-bold transition-colors duration-200"
+                    [class.text-primary]="rla.isActive"
+                    [class.text-[#64748B]]="!rla.isActive">
+                {{ item.label }}
+              </span>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+
+  <div class="border-t border-gray-100 flex justify-center"
+       [ngClass]="{'p-6': !collapsed, 'p-3': collapsed}">
+    @if (!collapsed) {
+      <button
+        type="button"
+        (click)="showLogoutModal = true"
+        class="w-full flex items-center space-x-3 px-3 py-2 text-sm text-gray-700 font-medium rounded-lg transition-colors hover:bg-gray-50"
+        title="Logout"
+      >
+        <img src="assets/svg/logout.svg" alt="">
+        <span>Logout</span>
+      </button>
+    } @else {
+      <button
+        type="button"
+        (click)="showLogoutModal = true"
+        class="w-10 h-10 text-gray-600 hover:bg-gray-50 rounded-lg transition-colors flex items-center justify-center"
+        title="Logout"
+      >
+        <img src="assets/svg/logout.svg" alt="">
+      </button>
+    }
+  </div>
+</aside>
+
+@if (!collapsed && isMobile) {
+  <div class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+       (click)="toggleCollapse()"></div>
+}
+
+<!-- Your existing sidebar content remains the same -->
+
+<!--<app-work-logs-modal-->
+<!--  [modalConfig]="workLogModalConfig"-->
+<!--  [workLogData]="workLogData"-->
+<!--  (onClose)="onWorkLogModalClose()"-->
+<!--  (onWorkLogAdded)="onAddWorkLog($event)">-->
+<!--</app-work-logs-modal>-->
+
+<app-add-work-log-modal
+  [show]="workLogModalConfig.show ?? false"
+  (onClose)="onWorkLogModalClose()"
+  (onWorkLogAdded)="onAddWorkLog($event)">
+</app-add-work-log-modal>
+
+
+<app-log-out-modal
+  [show]="showLogoutModal"
+  title="Confirm Logout"
+  description="Are you sure you want to log out from your account?"
+  confirmLabel="Yes, Logout"
+  cancelLabel="No, Cancel"
+  icon="logout"
+  [danger]="true"
+  (onConfirm)="confirmLogout()"
+  (onCancel)="showLogoutModal = false">
+</app-log-out-modal>
+
+

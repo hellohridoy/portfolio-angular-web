@@ -1,0 +1,65 @@
+[33m3ba6f8c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/date_range_refactor[m[33m, [m[1;31morigin/feature/date_range_refactor[m[33m)[m HEAD@{0}: commit: date range calculation and handling moved to a common util class
+[33m585318f[m[33m ([m[1;31morigin/feature/create_project[m[33m, [m[1;31morigin/development[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mfeature/create_project[m[33m)[m HEAD@{1}: checkout: moving from feature/create_project to feature/date_range_refactor
+[33m585318f[m[33m ([m[1;31morigin/feature/create_project[m[33m, [m[1;31morigin/development[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mfeature/create_project[m[33m)[m HEAD@{2}: reset: moving to HEAD~1
+[33medbdf65[m HEAD@{3}: commit: date range calculation and handling moved to a common util class
+[33m585318f[m[33m ([m[1;31morigin/feature/create_project[m[33m, [m[1;31morigin/development[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mfeature/create_project[m[33m)[m HEAD@{4}: pull --no-stat -v --progress origin development: Fast-forward
+[33m6a7b1b7[m HEAD@{5}: commit: in create project page project list and category loaded from api
+[33meb36537[m HEAD@{6}: pull --no-stat -v --progress origin development: Fast-forward
+[33me974d94[m[33m ([m[1;31morigin/fix/resource_allocation_design[m[33m, [m[1;32mfix/resource_allocation_design[m[33m)[m HEAD@{7}: checkout: moving from fix/resource_allocation_design to feature/create_project
+[33me974d94[m[33m ([m[1;31morigin/fix/resource_allocation_design[m[33m, [m[1;32mfix/resource_allocation_design[m[33m)[m HEAD@{8}: commit: work log code structure refactored
+[33m955428f[m HEAD@{9}: commit: work log code structure refactored
+[33mff6b704[m HEAD@{10}: commit: work log code structure refactored
+[33m9df3516[m HEAD@{11}: commit: work log code structure refactored
+[33m77f7a04[m HEAD@{12}: commit: work log code structure refactored
+[33mdaca4e2[m HEAD@{13}: commit: work log code structure refactored
+[33md5e4f70[m HEAD@{14}: commit: work log code structure refactored
+[33m2c01729[m[33m ([m[1;32mfix/add_worklog[m[33m)[m HEAD@{15}: checkout: moving from fix/add_worklog to fix/resource_allocation_design
+[33m2c01729[m[33m ([m[1;32mfix/add_worklog[m[33m)[m HEAD@{16}: pull --no-stat -v --progress origin development: Merge made by the 'ort' strategy.
+[33ma72e850[m HEAD@{17}: commit: resource allocation design fix
+[33m7b047b4[m[33m ([m[1;31morigin/fix/add_worklog[m[33m)[m HEAD@{18}: commit: email passed to resource allocation api call
+[33me533d45[m HEAD@{19}: pull --no-stat -v --progress origin development: Merge made by the 'ort' strategy.
+[33m552b21d[m HEAD@{20}: commit: email passed to resource allocation api call
+[33m4a70644[m HEAD@{21}: pull --no-stat -v --progress origin development: Merge made by the 'ort' strategy.
+[33m2a953e3[m HEAD@{22}: commit: fetched loggged in user from api in resource allocation and enabled team view
+[33mf73becb[m HEAD@{23}: pull --no-stat -v --progress origin development: Fast-forward
+[33m68d7cc4[m[33m ([m[1;32mfix/work_log_project_mapping[m[33m)[m HEAD@{24}: checkout: moving from fix/work_log_project_mapping to fix/add_worklog
+[33m68d7cc4[m[33m ([m[1;32mfix/work_log_project_mapping[m[33m)[m HEAD@{25}: pull --no-stat -v --progress origin development: Merge made by the 'ort' strategy.
+[33meb10238[m HEAD@{26}: commit: add worklog and worklog list fully refactored
+[33m2a079d1[m[33m ([m[1;32mfeature/user_profile[m[33m)[m HEAD@{27}: checkout: moving from feature/user_profile to fix/work_log_project_mapping
+[33m2a079d1[m[33m ([m[1;32mfeature/user_profile[m[33m)[m HEAD@{28}: pull --no-stat -v --progress origin development: Fast-forward
+[33m4afc5b9[m HEAD@{29}: pull --no-stat -v --progress origin development: Fast-forward
+[33m2e710b3[m[33m ([m[1;31morigin/feature/user_profile[m[33m)[m HEAD@{30}: commit: user profile replaced with api fetched data
+[33m23a552f[m[33m ([m[1;31morigin/feature/individual_profile[m[33m, [m[1;32mfeature/individual_profile[m[33m)[m HEAD@{31}: checkout: moving from feature/individual_profile to feature/user_profile
+[33m23a552f[m[33m ([m[1;31morigin/feature/individual_profile[m[33m, [m[1;32mfeature/individual_profile[m[33m)[m HEAD@{32}: pull --no-stat -v --progress origin development: Merge made by the 'ort' strategy.
+[33md6ffce5[m HEAD@{33}: commit: resource allocation issue solved
+[33md0dec46[m HEAD@{34}: commit: individual profile api call integrated
+[33m5b334cd[m HEAD@{35}: commit: individual profile api call integrated
+[33mfc8ade9[m HEAD@{36}: pull --no-stat -v --progress origin development: Merge made by the 'ort' strategy.
+[33m5f05b86[m[33m ([m[1;32mfix/dashboard_stats[m[33m)[m HEAD@{37}: checkout: moving from fix/dashboard_stats to feature/individual_profile
+[33m5f05b86[m[33m ([m[1;32mfix/dashboard_stats[m[33m)[m HEAD@{38}: commit: individual profile api call integrated
+[33mf0d7429[m[33m ([m[1;31morigin/fix/dashboard_stats[m[33m)[m HEAD@{39}: commit (merge): Merge branch 'fix/api-routes' of https://gitlab.bracits.com/bits-internal/calculus-angular-web-app into fix/dashboard_stats
+[33mdeb77cf[m HEAD@{40}: commit: capacity distribution table data fix
+[33m337d649[m[33m ([m[1;32mfix/api-routes[m[33m)[m HEAD@{41}: checkout: moving from fix/api-routes to fix/dashboard_stats
+[33m337d649[m[33m ([m[1;32mfix/api-routes[m[33m)[m HEAD@{42}: commit (merge): Merge branch 'fix/api-routes' of https://gitlab.bracits.com/bits-internal/calculus-angular-web-app into fix/api-routes
+[33mea43c18[m HEAD@{43}: commit: fixes in dashboard
+[33m770848b[m HEAD@{44}: pull --no-stat -v --progress origin fix/api-routes: Fast-forward
+[33mf150a49[m HEAD@{45}: commit: fixes in dashboard
+[33m93c64ba[m HEAD@{46}: pull --no-stat -v --progress origin fix/api-routes: Fast-forward
+[33m5508ebb[m HEAD@{47}: checkout: moving from development to fix/api-routes
+[33mfd8e04b[m[33m ([m[1;33mtag: [m[1;33mdev-userprofile-implemented[m[33m, [m[1;32mdevelopment[m[33m)[m HEAD@{48}: checkout: moving from fix/api-routes to development
+[33m5508ebb[m HEAD@{49}: checkout: moving from feature/key_cloak_sso_login_implementation to fix/api-routes
+[33m0b48dda[m[33m ([m[1;33mtag: [m[1;33mdev-added-authentication[m[33m, [m[1;31morigin/feature/key_cloak_sso_login_implementation[m[33m, [m[1;32mfeature/key_cloak_sso_login_implementation[m[33m)[m HEAD@{50}: pull --no-stat -v --progress origin development: Fast-forward
+[33m3296f94[m HEAD@{51}: pull --no-stat -v --progress origin development: Merge made by the 'ort' strategy.
+[33m410e5bf[m HEAD@{52}: commit: interceptor added for passing bearer token
+[33m692afcd[m HEAD@{53}: commit: interceptor added for passing bearer token
+[33m49ad7ac[m HEAD@{54}: commit: keycloak token fetched and decoded
+[33m4818a20[m HEAD@{55}: commit: keycloak token fetched and decoded
+[33me0f8324[m[33m ([m[1;33mtag: [m[1;33mdev-sso-login-1[m[33m)[m HEAD@{56}: pull --no-stat -v --progress origin development: Fast-forward
+[33m27ed9cf[m HEAD@{57}: commit: capacity distribution table mapper
+[33mb07f3c3[m[33m ([m[1;31morigin/feature/key-cloak-implementation[m[33m, [m[1;32mfeature/key-cloak-implementation[m[33m)[m HEAD@{58}: checkout: moving from feature/key-cloak-implementation to feature/key_cloak_sso_login_implementation
+[33mb07f3c3[m[33m ([m[1;31morigin/feature/key-cloak-implementation[m[33m, [m[1;32mfeature/key-cloak-implementation[m[33m)[m HEAD@{59}: pull --no-stat -v --progress origin feature/key-cloak-implementation: Fast-forward
+[33m311fc8a[m HEAD@{60}: checkout: moving from feature/capacity_distribution_table_mapper to feature/key-cloak-implementation
+[33mf98d557[m[33m ([m[1;31morigin/feature/capacity_distribution_table_mapper[m[33m, [m[1;32mfeature/capacity_distribution_table_mapper[m[33m)[m HEAD@{61}: commit: capacity distribution table mapper
+[33mef03af6[m HEAD@{62}: commit: capacity distribution table mapper
+[33m1a5c747[m HEAD@{63}: commit: capacity distribution table mapper
+[33m0c7

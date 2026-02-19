@@ -1,0 +1,8 @@
+<div class="grid lg:grid-cols-2 grid-cols-1 gap-6 my-5">
+  @for (info of config; track info.label.title) {
+    <div>
+      <app-title [config]="info.label"></app-title>
+      <app-review-card-text [config]="info.value"></app-review-card-text>
+    </div>
+  }
+</div>

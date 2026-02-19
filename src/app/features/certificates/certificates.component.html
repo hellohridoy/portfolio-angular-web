@@ -1,0 +1,36 @@
+<section class="toolbar">
+  <input [(ngModel)]="search" placeholder="Search certificates" />
+  <select [(ngModel)]="issuer">
+    <option value="">All issuers</option>
+    <option *ngFor="let item of issuers" [value]="item">{{ item }}</option>
+  </select>
+  <button type="button" (click)="loadCertificates()">Filter</button>
+  <button type="button" class="download-all" (click)="downloadAll()">Download All Certificates</button>
+</section>
+
+<section class="grid">
+  <article class="card" *ngFor="let cert of certificates">
+    <div class="thumb" (click)="openPreview(cert)">
+      <img *ngIf="cert.thumbnailUrl" [src]="cert.thumbnailUrl" alt="Certificate preview" />
+      <span *ngIf="!cert.thumbnailUrl">Preview</span>
+    </div>
+    <h3>{{ cert.title }}</h3>
+    <p>{{ cert.issuer }}</p>
+    <p>Date: {{ cert.dateEarned || 'N/A' }}</p>
+    <p>ID: {{ cert.credentialId || 'N/A' }}</p>
+    <p>Downloads: {{ cert.downloadCount || 0 }}</p>
+    <div class="actions">
+      <a *ngIf="cert.verificationUrl" [href]="cert.verificationUrl" target="_blank">Verify</a>
+      <button type="button" (click)="downloadCertificate(cert.id)">Download PDF</button>
+    </div>
+  </article>
+</section>
+
+<div class="modal-backdrop" *ngIf="selected" (click)="closePreview()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h3>{{ selected.title }}</h3>
+    <img *ngIf="selected.thumbnailUrl" [src]="selected.thumbnailUrl" alt="Certificate large preview" />
+    <p>{{ selected.issuer }}</p>
+    <button type="button" (click)="downloadCertificate(selected!.id)">Download</button>
+  </div>
+</div>

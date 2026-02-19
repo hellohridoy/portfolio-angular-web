@@ -1,0 +1,14 @@
+
+.tab-base {
+  @apply py-2 px-4 border-b-2 border-transparent transition-colors;
+}
+
+
+.tab-selected {
+  @apply border-primary text-primary;
+}
+
+
+.tab-default:hover {
+  @apply text-gray-700;
+}

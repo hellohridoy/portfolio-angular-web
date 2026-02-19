@@ -1,0 +1,128 @@
+// Custom styles for Resource Overview Component
+// Most styling is handled by Tailwind CSS classes
+
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+}
+
+// Ensure Material Symbols are properly loaded
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'liga';
+}
+
+// Custom scrollbar for better UX
+.overflow-x-auto {
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+
+    &:hover {
+      background: #94a3b8;
+    }
+  }
+}
+
+// Smooth transitions for hover effects
+table tbody tr {
+  transition: background-color 0.15s ease-in-out;
+
+  &:hover {
+    background-color: rgba(248, 250, 252, 0.5);
+  }
+}
+
+// Icon button hover effects
+button:focus {
+  outline: none;
+}
+
+// Ensure proper text truncation for long role names
+td {
+  max-width: 200px;
+
+  &:nth-child(2) {
+    // Role column
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// Connection lines positioning
+.absolute {
+  pointer-events: none; // Ensure lines don't interfere with clicking
+}
+
+// Custom focus styles for accessibility
+input:focus,
+button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+// Animation for expand/collapse
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+table tbody tr {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+// Responsive adjustments
+@media (max-width: 640px) {
+  table {
+    font-size: 0.75rem;
+  }
+
+  .px-4 {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+// Print styles
+@media print {
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  button {
+    display: none !important;
+  }
+
+  input {
+    display: none !important;
+  }
+}

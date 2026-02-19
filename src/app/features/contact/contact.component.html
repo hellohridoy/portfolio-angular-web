@@ -1,0 +1,26 @@
+<section class="contact-card">
+  <h2>Contact Me</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Name
+      <input formControlName="name" />
+      <small *ngIf="form.controls.name.touched && form.controls.name.invalid">Name is required.</small>
+    </label>
+
+    <label>
+      Email
+      <input formControlName="email" />
+      <small *ngIf="form.controls.email.touched && form.controls.email.invalid">Valid email is required.</small>
+    </label>
+
+    <label>
+      Message
+      <textarea rows="6" formControlName="message"></textarea>
+      <small *ngIf="form.controls.message.touched && form.controls.message.invalid">Message must be 10-3000 chars.</small>
+    </label>
+
+    <button type="submit">Send Message</button>
+  </form>
+
+  <p class="status" *ngIf="statusMessage">{{ statusMessage }}</p>
+</section>

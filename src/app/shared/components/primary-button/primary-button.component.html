@@ -1,0 +1,41 @@
+<button
+  [attr.type]="config.type"
+  (click)="!config.disabled && onClick.emit()"
+  [style]="buttonStyles"
+  class="leading-regular bordershadow-sm px-3 py-1.5
+         focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+         disabled:cursor-not-allowed w-full
+         rounded-full flex items-center justify-center space-x-2 transition-colors bg-primary"
+  [ngClass]="[
+  config.textColor || 'text-white',
+  config.borderColor || '',
+  config.block ? 'w-full' : (config.widthClass || ''),
+  config.extraClasses || ''
+]"
+>
+  @if (leftIcon) {
+    <img
+      [src]="leftIcon" alt=""
+      class="shrink-0"
+      [style.width.px]="iconW"
+      [style.height.px]="iconH"
+      [class.mr-1]="!!config.label"
+    />
+  }
+
+  @if (config.label) {
+    <span class="whitespace-nowrap">
+      {{ config.label }}
+    </span>
+  }
+
+  @if (config.iconRight) {
+    <img
+      [src]="config.iconRight" alt=""
+      class="shrink-0"
+      [style.width.px]="iconW"
+      [style.height.px]="iconH"
+      [class.ml-2]="!!config.label"
+    />
+  }
+</button>

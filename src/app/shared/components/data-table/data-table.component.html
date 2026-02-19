@@ -1,0 +1,218 @@
+<div class="overflow-auto w-full rounded-lg border-[#E2E8F0] border-[1px]">
+  <table class="reusable-table w-full table-auto">
+    <thead>
+    <tr>
+      @if (mergedConfig.selectable) {
+        <th [style.width]="'2.5%'" [ngClass]="getHeaderClass()">
+          <input type="checkbox"
+                 class="accent-buttonPrimary cursor-pointer"
+                 [checked]="selectedSet.size === paginatedData.length"
+                 [indeterminate]="selectedSet.size > 0 && selectedSet.size < paginatedData.length"
+                 (change)="toggleSelectAll($event)" />
+        </th>
+      }
+      @for (col of mergedConfig.columns; track col) {
+        <th [style.width]="col.width" [ngClass]="getHeaderClass(col.headerClass)">
+          {{ col.label }}
+        </th>
+      }
+
+      @if (mergedConfig.actions.length > 0) {
+        @if (mergedConfig.actionsAlign === 'left') {
+          <th [ngClass]="getHeaderClass('text-left ' + (mergedConfig.actionHeaderClass || ''))">
+            Action
+          </th>
+        }
+        @else if (mergedConfig.actionsAlign === 'right') {
+          <th [ngClass]="getHeaderClass('text-right ' + (mergedConfig.actionHeaderClass || ''))">
+            Action
+          </th>
+        }
+        @else {
+          <th [ngClass]="getHeaderClass('text-center ' + (mergedConfig.actionHeaderClass || ''))">
+            Action
+          </th>
+        }
+      }
+
+
+    </tr>
+    </thead>
+
+    <!-- Body -->
+    <tbody class="divide-y divide-[#E2E8F0]">
+
+    <!-- Loading -->
+      @if (mergedConfig.loading) {
+        <tr>
+          <td [attr.colspan]="mergedConfig.columns.length + (mergedConfig.actions.length > 0 ? 1 : 0)"
+              class="py-4 text-center">
+            <div class="flex justify-center items-center">
+              Loading...
+            </div>
+          </td>
+        </tr>
+      }
+
+    <!-- Data -->
+      @if (!mergedConfig.loading && paginatedData.length > 0) {
+        @for (row of paginatedData; track row) {
+          <tr [class.cursor-pointer]="mergedConfig.rowClickable" (click)="onRowClick(row)">
+
+            <!-- Row Checkbox -->
+            @if (mergedConfig.selectable) {
+              <td class="px-4 py-2">
+                <input type="checkbox"
+                       class="accent-buttonPrimary cursor-pointer"
+                       [checked]="isRowSelected(row)"
+                       (click)="toggleRowSelection(row, $event)" />
+              </td>
+            }
+
+            <!-- Data Cells -->
+            @for (col of mergedConfig.columns; track col) {
+              <td [ngClass]="getCellClasses(col)">
+                @switch (col.type) {
+
+                  @case ('pill') {
+                    <span class="pill" [ngClass]="getStatusClass(row[col.name], col, row)">
+                  {{ row[col.name] }}
+                </span>
+                  }
+
+                  @case ('badge') {
+                    <span class="bg-ChipBg text-resetColor border rounded-md px-2 py-1"
+                          [ngClass]="col.badgeClass ? col.badgeClass(row[col.name], row) : ''">
+                  {{ row[col.name] }}
+                </span>
+                  }
+
+                  @case ('date') {
+                    <span>{{ getDisplayValue(row[col.name], 'date', col.format) }}</span>
+                  }
+
+                  @case ('link') {
+                    <a [routerLink]="col.routerLink || '#'" class="text-buttonPrimary underline underline-offset-2">
+                      {{ row[col.name] }}
+                    </a>
+                  }
+
+                  @case ('custom') {
+                    <span>
+                      <span [ngClass]="getLoggedClass(row.logged, row.planned)">
+                        {{ row.logged }}
+                      </span>
+                      <span class="text-[#0F172A]"> / {{ row.planned }}</span>
+                    </span>
+
+                  }
+
+                  @default {
+                    <span>
+    {{ row[col.name] === null || row[col.name] === undefined ? '-' : row[col.name] }}
+  </span>
+                  }
+
+                }
+              </td>
+            }
+
+            <!-- Actions + Expand Button -->
+            @if (mergedConfig.actions.length > 0 || mergedConfig.isExpandable) {
+              <td [ngClass]="getActionCellClasses()">
+
+                <!-- Expand/Collapse -->
+                @if (mergedConfig.isExpandable) {
+                  @if (!mergedConfig.expandableCondition || mergedConfig.expandableCondition(row)) {
+                    <button (click)="toggleExpand(row); $event.stopPropagation()"
+                            [title]="isExpanded(row) ? 'Collapse' : 'Expand'"
+                            class="flex items-center justify-center h-full">
+                      <img [src]="'assets/svg/dropdown_up_arrow.svg'"
+                           [alt]="isExpanded(row) ? 'Collapse' : 'Expand'"
+                           class="h-2 w-3 transition-transform duration-200"
+                           [class.rotate-180]="isExpanded(row)">
+                    </button>
+                  } @else {
+                    <span class="inline-block w-3 h-3"></span>
+                  }
+                }
+
+                <!-- Actions -->
+                @for (action of mergedConfig.actions; track action) {
+                  @if (!action.type || action.type === 'icon') {
+                    <button
+                      (click)="onActionClick(action.name, row, $event)"
+                      title="{{ getActionLabel(action, row) }}"
+                      class="h-8 w-8 flex items-center justify-center rounded-md flex-shrink-0
+           hover:bg-gray-100 transition "
+                      [ngClass]="'text-' + (action.color || 'gray') + '-600 hover:text-' + (action.color || 'gray') + '-800'">
+
+                      @if (isSvgIcon(action.icon)) {
+                        <img [src]="action.icon || 'assets/svg/default_icon.svg'"
+                             alt="{{ action.label || 'icon' }}"
+                             class="w-4 h-4"/>
+                      } @else {
+                        <span class="material-icons-outlined text-sm">
+        {{ action.icon || 'help_outline' }}
+      </span>
+                      }
+                    </button>
+                  }
+
+
+                  @if (action.type === 'button') {
+                    <button (click)="onActionClick(action.name, row, $event)"
+                            class="px-3 py-1 border rounded-md font-semibold flex items-center justify-center flex-shrink-0"
+                            [ngClass]="getButtonClasses(action, row)">
+                      {{ getActionLabel(action, row) }}
+                    </button>
+                  }
+                }
+              </td>
+            }
+          </tr>
+        }
+      }
+
+    <!-- Empty Template -->
+      @if (!mergedConfig.loading && paginatedData.length === 0) {
+        <tr>
+          <td [attr.colspan]="mergedConfig.columns.length + (mergedConfig.actions.length > 0 ? 1 : 0)"
+              class="py-4 text-center text-gray-500">
+            {{ mergedConfig.emptyMessage || 'No data available' }}
+          </td>
+        </tr>
+      }
+
+    </tbody>
+  </table>
+</div>
+@if (mergedConfig.isPagination && mergedConfig.data.length > 0) {
+  <div class="flex justify-between mt-5">
+    <!-- Prev button -->
+    <button (click)="goToPage((mergedConfig.currentPage || 1) - 1)"
+            [disabled]="mergedConfig.currentPage === 1"
+            class="px-4 py-2 rounded-lg flex items-center justify-center font-bold text-xs text-[#414651] border border-[#D5D7DA] disabled:opacity-40">
+      <img src="assets/svg/leftArrow.svg" alt="Previous" class="w-3 h-3" height="16" width="16"/> <p class="px-3">Previous</p>
+    </button>
+
+    <!-- Number buttons -->
+    <div>
+      @for (page of pages; track page) {
+        <button
+          (click)="goToPage(page)"
+          [ngClass]="getPageClasses(page)"
+          class="h-8 w-8 mr-1 font-bold text-xs rounded-full">
+          {{ page }}
+        </button>
+      }
+    </div>
+
+    <!-- Next button -->
+    <button (click)="goToPage((mergedConfig.currentPage || 1) + 1)"
+            [disabled]="mergedConfig.currentPage === totalPages"
+            class="px-4 py-2 rounded-lg flex items-center justify-center font-bold text-xs text-[#414651] border border-[#D5D7DA] disabled:opacity-40">
+      <p class="px-3">Next</p>  <img ngSrc="assets/svg/rightArrow.svg" alt="Next" class="w-3 h-3" height="16" width="16"/>
+    </button>
+  </div>
+}

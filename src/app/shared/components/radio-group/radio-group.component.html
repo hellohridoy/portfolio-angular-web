@@ -1,0 +1,57 @@
+<div
+  class="w-full space-y-3"
+  [class.flex]="config.layout === 'horizontal'"
+  [class.flex-col]="config.layout === 'vertical'"
+  [class.gap-3]="config.layout === 'vertical'"
+  [class.flex-wrap]="config.layout === 'horizontal'"
+  [class.gap-4]="config.layout === 'horizontal'"
+>
+  <label
+    *ngFor="let opt of config.options; trackBy: trackById"
+    class="block cursor-pointer"
+    [class.opacity-60]="config.disabled || opt.disabled"
+    (click)="onPick(opt)"
+  >
+    <input
+      class="sr-only"
+      type="radio"
+      [name]="name"
+      [checked]="isSelected(opt)"
+      [disabled]="config.disabled || opt.disabled"
+      (change)="onPick(opt)"
+    />
+
+    <div
+      class="rounded-xl border-[1.5px] p-4 transition flex items-start gap-3 hover:bg-slate-50"
+      [class.border-primary-selectedRadioButtonBorderColor]="isSelected(opt)"
+      [class.border-slate-200]="!isSelected(opt)"
+      [ngStyle]="getCardStyle(isSelected(opt))"
+    >
+      <!-- Radio circle -->
+      <span
+        class="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 mt-0.5 transition"
+        [class.border-primary-selectedRadioButtonBorderColor]="isSelected(opt)"
+        [class.border-slate-300]="!isSelected(opt)"
+        [ngStyle]="getCircleStyle(isSelected(opt))"
+      >
+        <span
+          class="h-3.5 w-3.5 rounded-full transition"
+          [class.bg-primary-selectedRadioButtonColor]="isSelected(opt)"
+          [ngStyle]="getDotStyle(isSelected(opt))"
+        ></span>
+      </span>
+
+      <div>
+        <div class="font-bold text-primary-primaryFontColor">
+          {{ opt.label }}
+        </div>
+        <div
+          *ngIf="opt.description"
+          class="-mt-0.5 text-base font-medium text-primary-projectsFontColor"
+        >
+          {{ opt.description }}
+        </div>
+      </div>
+    </div>
+  </label>
+</div>

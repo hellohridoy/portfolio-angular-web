@@ -1,0 +1,26 @@
+<label class="inline-flex items-center gap-3 select-none cursor-pointer mb-3" [for]="inputId">
+  <input
+    [id]="inputId"
+    type="checkbox"
+    [checked]="value"
+    (change)="toggle($event)"
+    [disabled]="disabled"
+    class="peer hidden"
+  />
+  <span
+    class="h-6 w-6 flex items-center justify-center rounded-md border border-[#9CA3AF]
+           peer-checked:bg-[#8D55D0] peer-checked:border-[#8D55D0] transition"
+  >
+    @if(value){
+      <img src="assets/svg/checkbox.svg" class="h-4 w-4" alt="">
+    }
+  </span>
+  <span
+    class="font-inter"
+    [ngClass]="
+      variant === 'all'
+        ? 'text-[14px] text-[#0F172A] font-medium'
+        : 'text-headingSize text-divisionColor font-normal'
+    "
+  >{{ label }}</span>
+</label>

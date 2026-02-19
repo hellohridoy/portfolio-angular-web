@@ -1,0 +1,194 @@
+<div class="mt-4">
+  <h2 class="text-lg font-semibold text-gray-900">Approval History</h2>
+
+</div>
+<div class="mt-4 rounded-2xl bg-white border border-gray-200 shadow-sm">
+  <div class="approval-history-container p-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-4">
+
+        <!-- Refresh Button and Count -->
+        <div class="flex items-center gap-3">
+          <app-reusable-button
+            [config]="refreshButtonConfig"
+            (onTap)="onRefresh()">
+          </app-reusable-button>
+          <span class="text-sm text-gray-700 font-medium">
+             {{ totalRecords }} Records
+           </span>
+
+        </div>
+      </div>
+
+
+      <!-- Filters -->
+      <form [formGroup]="filtersForm" class="flex items-center gap-4">
+        <!-- Date Picker -->
+        <app-date-input
+          placeholder="Select Date"
+          formControlName="selectedDate"
+          (change)="onDateChange()"
+          class="min-w-[160px]">
+        </app-date-input>
+
+        <!-- Status Dropdown -->
+        <app-reusable-dropdown
+          [config]="statusDropdownConfig"
+          (onTap)="onStatusDropdownChange($event)">
+        </app-reusable-dropdown>
+      </form>
+    </div>
+
+    <!-- Approval History List -->
+    <div class="space-y-4">
+      @for (item of filteredItems; track item.id) {
+        <div
+          class="border rounded-lg p-4 transition-all duration-200 hover:shadow-sm"
+          [style.border-color]="colors.BORDER_LIGHT"
+          [style.background-color]="colors.WHITE"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <!-- User Avatar -->
+              <div class="flex-shrink-0">
+                <div class="w-10 h-10 bg-gray-300 rounded-full overflow-hidden">
+                  <img
+                    [src]="item.userImage"
+                    [alt]="item.userName"
+                    class="w-full h-full object-cover"
+                    (error)="onImageError($event)"
+                  />
+                </div>
+              </div>
+
+              <!-- User Info and Details -->
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="font-medium text-gray-900">{{ item.userName || 'N/A' }}</h3>
+                  <span class="text-xs text-gray-500">{{ item.date || 'N/A' }}</span>
+                </div>
+
+                <!-- Different content based on type -->
+                @if (item.type === 'allocation') {
+                  <p class="text-sm text-gray-600">
+                    Increase allocation to
+                    <span class="font-medium text-gray-900">{{ item.projectName || 'N/A' }}</span>
+                    from
+                    <span class="font-medium">{{ item.fromPercentage || 'N/A' }}</span>
+                    to
+                    <span class="font-medium">{{ item.toPercentage || 'N/A' }}</span>
+                  </p>
+                }
+
+                @if (item.type === 'resource_assignment') {
+                  <p class="text-sm text-gray-600">
+                    Assign to
+                    <span class="font-medium text-gray-900">{{ item.projectName || 'N/A' }}</span>
+                    from
+                    <span class="font-medium">{{ item.fromProject || 'N/A' }}</span>
+                    as
+                    <span class="font-medium text-blue-600">{{ item.assignmentType || 'N/A' }}</span>
+                  </p>
+                }
+              </div>
+            </div>
+
+            <!-- Status Badge -->
+            <div class="flex items-center gap-2">
+<span
+  class="px-3 py-1 text-xs font-medium rounded-full"
+  [ngStyle]="{
+    'color': item.status === ApprovalStatus.ACCEPTED ? COLORS.BLACK :
+             item.status === ApprovalStatus.REJECTED ? COLORS.BLACK : '',
+    'background-color': item.status === ApprovalStatus.ACCEPTED ? COLORS.HISTORY_APPROVES :
+                        item.status === ApprovalStatus.REJECTED ? COLORS.HISTORY_REJECTS : ''
+  }"
+>
+  {{ item.status }}
+</span>
+            </div>
+
+          </div>
+        </div>
+      }
+
+      @if (filteredItems.length === 0) {
+        <div class="text-center py-8 text-gray-500">
+          No approval history items found.
+        </div>
+      }
+    </div>
+
+  </div>
+</div>
+
+<!-- Custom CSS for animations and alignment -->
+<style>
+  .approval-history-container select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 8px center;
+    background-repeat: no-repeat;
+    background-size: 16px 16px;
+    padding-right: 36px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  .approval-history-container select:focus {
+    outline: none;
+  }
+
+  /* Force perfect alignment between date input and dropdown */
+  .approval-history-container form {
+    align-items: center !important;
+    display: flex !important;
+  }
+
+  /* Make both components exactly the same height */
+  .approval-history-container app-date-input,
+  .approval-history-container app-reusable-dropdown {
+    height: 48px !important;
+  }
+
+  /* Date input wrapper styling - target the outer div */
+  .approval-history-container app-date-input > div {
+    height: 48px !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  /* Date input inner div styling - target the clickable area */
+  .approval-history-container app-date-input > div > div {
+    height: 48px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Date input text styling */
+  .approval-history-container app-date-input span {
+    padding: 12px 12px !important;
+    line-height: 24px !important;
+  }
+
+  /* Dropdown container styling */
+  .approval-history-container app-reusable-dropdown {
+    height: 48px !important;
+  }
+
+  .approval-history-container app-reusable-dropdown > div {
+    height: 48px !important;
+  }
+
+  /* Dropdown select styling */
+  .approval-history-container app-reusable-dropdown select {
+    height: 48px !important;
+    padding: 12px 36px 12px 12px !important;
+    box-sizing: border-box !important;
+    line-height: 24px !important;
+  }
+</style>

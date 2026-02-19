@@ -1,0 +1,28 @@
+<div class="h-full min-h-[180px] rounded-3xl border border-[#EAEAEA] p-5 bg-white flex flex-col shadow-[0_0_16px_rgba(0,0,0,0.08)] justify-center">
+  <div class="flex items-center">
+    @if (config().icon) {
+      <img [src]="config().icon" alt="icon" />
+    }
+    <h3 class="font-bold text-sm text-[#64748B] mx-2">
+      {{ config().title }}
+    </h3>
+  </div>
+
+  <p class="text-[#0F172A] text-[32px] font-bold mt-2">
+    {{ config().mainText }}
+  </p>
+
+  @if(config().footerLeftValue || config().footerRightValue) {
+    <div class="mt-3 border-t border-[#EAEAEA] pt-2 lg:flex justify-between text-[#4B5563]">
+      <div class="text-xs font-medium lg:mb-0 mb-1">
+        <span class="font-bold text-sm">{{ config().footerLeftValue }}</span>
+        <span class="ml-1 text-xs font-medium">{{ config().footerLeftLabel }}</span>
+      </div>
+      <div class="text-xs font-medium">
+        <span class="font-bold text-sm">{{ config().footerRightValue }}</span>
+        <span class="ml-1 text-xs font-medium">{{ config().footerRightLabel }}</span>
+      </div>
+    </div>
+  }
+</div>
+

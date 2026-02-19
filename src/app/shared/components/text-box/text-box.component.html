@@ -1,0 +1,47 @@
+<div>
+  @if (_label) {
+    <label class="block text-titleColor text-headingSize font-medium mb-2 leading-tight">
+      {{ _label }}  @if (_required) {
+      <span class="text-[#E11D48]">*</span>
+    }
+    </label>
+  }
+  @switch (_type) {
+    @case ('textarea') {
+      <textarea
+        #ta
+        class="w-full rounded-md border border-borderColor bg-white px-3 py-2 text-sm
+             focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y min-h-24"
+        [rows]="_rows"
+        [attr.placeholder]="_placeholder || null"
+        [readOnly]="_readonly"
+        [attr.name]="_name || null"
+        [attr.minlength]="_minlength ?? null"
+        [attr.maxlength]="_maxlength ?? null"
+        [value]="value ?? ''"
+        (input)="handleInput($event)"
+        (blur)="handleBlur()"
+      ></textarea>
+    }
+
+    @default {
+      <input
+        class="w-full px-3 py-2 border border-borderColor rounded-md
+             focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y min-h-10"
+        [attr.type]="_type"
+        [attr.placeholder]="_placeholder || null"
+        [value]="value ?? ''"
+        (input)="handleInput($event)"
+        (blur)="handleBlur()"
+        [readOnly]="_readonly"
+        [attr.name]="_name || null"
+        [attr.autocomplete]="_autocomplete"
+        [attr.minlength]="_minlength ?? null"
+        [attr.maxlength]="_maxlength ?? null"
+        [attr.min]="_min ?? null"
+        [attr.max]="_max ?? null"
+        [attr.step]="_step ?? null"
+      />
+    }
+  }
+</div>

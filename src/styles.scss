@@ -1,0 +1,12 @@
+/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  font-family: 'Sora', sans-serif !important;
+  font-optical-sizing: auto;
+  margin: 0;
+  background-color: #f7f5f1;
+  color: #121212;
+}

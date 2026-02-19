@@ -1,0 +1,63 @@
+/* reusable-table.component.scss */
+.reusable-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  td {
+    span.pill {
+      @apply rounded-md px-3 py-1 whitespace-nowrap tracking-[1px] font-extrabold text-[8px] uppercase;
+      &.status-development {
+        @apply text-[#312E81] bg-[#E0E7FF] border border-[#E0E7FF] ;
+      }
+      &.status-amc {
+        @apply text-[#713F12] bg-[#FEF9C3] border border-[#FEF9C3];
+      }
+      &.status-rd {
+        @apply text-[#0F172A] bg-[#E2E8F0] border border-[#E2E8F0] ;
+      }
+      &.status-support {
+        @apply text-[#365314] bg-[#D9F99D] border border-[#D9F99D] ;
+      }
+      &.status-amcSupport {
+        @apply text-[#164E63] bg-[#A5F3FC] border border-[#A5F3FC] ;
+      }
+      &.status-jira {
+        @apply text-[#0F172A] border border-[#2684FF12] rounded-full;
+      }
+      &.status-workCategory {
+        @apply text-[#1B203E] border border-[#CBD5E1] rounded-full;
+      }
+      &.status-assigned {
+        @apply text-[#1A2E05] bg-[#ECFCCB] rounded-full;
+      }
+      &.status-not-assigned {
+        @apply text-[#525252] bg-[#E5E5E5] rounded-full;
+      }
+      &.status-proposaldevelopment {
+        @apply text-[#0C4A6E] bg-[#BAE6FD] rounded-full;
+      }
+      &.status-high {
+        @apply text-[#831843] bg-[#FBCFE8] rounded-full;
+      }
+      &.status-medium {
+        @apply text-[#7C2D12] bg-[#FFEDD5] rounded-full;
+      }
+      &.status-low {
+        @apply text-[#051830] bg-[#E2E8F0] rounded-full;
+      }
+    }
+  }
+
+  .material-icons-outlined {
+    @apply text-base;
+  }
+
+  .wrap-text {
+    white-space: normal;
+    word-wrap: break-word;
+  }
+
+  .wrap-header {
+    white-space: normal;
+  }
+}

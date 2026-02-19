@@ -1,0 +1,32 @@
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  background: #fffaf2;
+  border: 1px solid #ddd2c1;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+blockquote {
+  color: #151820;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+p {
+  color: #5e6575;
+  font-weight: 600;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

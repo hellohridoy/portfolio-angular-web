@@ -1,0 +1,92 @@
+.about-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.card {
+  background: #fffaf2;
+  border: 1px solid #ddd2c1;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(24, 16, 6, 0.04);
+  padding: 16px;
+}
+
+.bio {
+  align-items: center;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 140px 1fr;
+}
+
+.bio img {
+  border-radius: 14px;
+  height: 140px;
+  object-fit: cover;
+  width: 140px;
+}
+
+.bio button {
+  background: linear-gradient(135deg, #f16e2d, #f47d43);
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 800;
+  padding: 10px 14px;
+}
+
+.skills {
+  display: grid;
+  gap: 11px;
+}
+
+.skill-item .name {
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.bar {
+  background: #ece4d8;
+  border-radius: 999px;
+  height: 8px;
+}
+
+.bar span {
+  background: linear-gradient(90deg, #2e7ef9, #77a7ff);
+  border-radius: 999px;
+  display: block;
+  height: 8px;
+}
+
+.timeline {
+  border-left: 2px solid #dbcdbb;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 20px 1fr;
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.dot {
+  background: #f16e2d;
+  border-radius: 999px;
+  height: 10px;
+  margin-top: 6px;
+  width: 10px;
+}
+
+h3,
+h4,
+p {
+  margin: 0 0 6px;
+}
+
+p {
+  color: #606878;
+}
+
+@media (max-width: 700px) {
+  .bio {
+    grid-template-columns: 1fr;
+  }
+}

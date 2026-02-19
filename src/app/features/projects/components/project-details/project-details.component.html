@@ -1,0 +1,18 @@
+<div class="items-center gap-2 px-5 py-4">
+  <button
+    class="inline-flex items-center gap-2 text-primaryFontColor hover:text-slate-800"
+    type="button"
+    (click)="goBack()"
+  >
+    <img
+      ngSrc="assets/svg/arrow_left_icon.svg"
+      alt="back"
+      class="w-5 h-5"
+      height="25" width="24"/>
+    <span class="font-bold text-primaryFontColor">  {{projectName}} </span>
+  </button>
+</div>
+
+<div class="items-center">
+  <app-project-review> </app-project-review>
+</div>

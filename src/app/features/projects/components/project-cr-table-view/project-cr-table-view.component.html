@@ -1,0 +1,234 @@
+<!-- 2-column layout -->
+<div class="grid grid-cols-12 gap-6">
+
+  <!-- LEFT: Table -->
+  <div class="col-span-12 xl:col-span-8">  <!-- was lg:col-span-8 -->
+    <!-- Header with filter -->
+    <div class="px-6 pb-4">
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm px-4 xl:px-6 py-3">
+        <!-- stack until xl -->
+        <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+
+          <!-- LEFT: Project Managers -->
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="text-slate-600 font-semibold">Project Managers: {{ projectManagers.length || 0 }}</span>
+
+            <div class="flex items-center -space-x-2">
+              @let _pms = projectManagers;
+              @let _shown = _pms.slice(0, 3);
+
+              @for (pm of _shown; track pm.id) {
+                <img
+                  [src]="pm.avatarUrl || 'assets/svg/profile_picture.svg'"
+                  [attr.title]="pm.name"
+                  [attr.alt]="pm.name"
+                  class="h-8 w-8 rounded-full ring-2 ring-white object-cover shadow-sm hover:z-10"
+                />
+              }
+              @if ((_pms.length) > 3) {
+                <div class="h-8 w-8 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center ring-2 ring-white shadow-sm">
+                  {{ _pms.length - 3 }}+
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- RIGHT: Filters -->
+          <div class="flex items-center justify-end gap-3">
+            <span class="text-slate-500 font-semibold mr-1">Filters:</span>
+
+            <div class="w-[128px] md:w-[140px] xl:w-[160px]">
+              <app-reusable-dropdown
+                [config]="{ label: '', placeholder: 'Category', options: categories }"
+                (selectionChange)="onCategorySelected($event)">
+              </app-reusable-dropdown>
+            </div>
+
+            <div class="w-[128px] md:w-[140px] xl:w-[160px]">
+              <app-reusable-dropdown
+                [config]="{ label: '', placeholder: 'Status', options: statusList }"
+                (selectionChange)="onStatusSelected($event)">
+              </app-reusable-dropdown>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Table view -->
+    <div class="px-6 pb-6">
+      <!-- Responsive horizontal scroll only on smaller screens -->
+      <div class="overflow-x-auto 2xl:overflow-visible -mx-2 sm:mx-0">
+        <div class="min-w-[1100px] 2xl:min-w-0 px-2 sm:px-0">
+          <!-- Table header (kept same padding as rows: px-5) -->
+          <div class="grid grid-cols-12 items-center text-slate-500 text-sm font-semibold mb-3 px-5">
+            <div class="col-span-4">Name</div>
+            <div class="col-span-2">Category</div>
+            <div class="col-span-2">Status</div>
+            <div class="col-span-2 text-center">Billable / Non-billable</div>
+            <div class="col-span-1 text-right">Milestone count</div>
+            <div class="col-span-1 text-right pr-2">Project Manager</div>
+          </div>
+
+          @for (m of projectDetailsWithMilestones?.milestoneList ?? []; track m.milestoneID; let i = $index) {
+            <!-- Row card -->
+            <div class="bg-white border border-slate-200 rounded-xl mb-3 shadow-sm">
+
+              <!-- Top row (same grid + same px-5 as header) -->
+              <div class="grid grid-cols-12 items-center gap-2 px-5 py-4">
+                <!-- Name -->
+                <div class="col-span-4">
+                  <div class="text-[15px] font-semibold text-slate-900 truncate">
+                    {{ m.milestoneName }}
+                  </div>
+                </div>
+
+                <!-- Category -->
+                <div class="col-span-2">
+                  <span class="inline-flex items-center gap-1 rounded-sm bg-indigo-50 text-indigo-700 px-3 py-1 text-xs font-semibold">
+                    {{ m.category }}
+                  </span>
+                </div>
+
+                <!-- Status -->
+                <div class="col-span-2">
+                  @if ((m.status ?? '').toLowerCase() === 'completed') {
+                    <span class="inline-flex items-center rounded-sm bg-green-100 text-green-700 px-3 py-1 text-xs font-semibold">
+                      COMPLETED
+                    </span>
+                  } @else if ((m.status ?? '').toLowerCase() === 'in progress') {
+                    <span class="inline-flex items-center rounded-sm bg-amber-100 text-amber-700 px-3 py-1 text-xs font-semibold">
+                      IN PROGRESS
+                    </span>
+                  } @else {
+                    <span class="inline-flex items-center rounded-sm bg-slate-100 text-slate-700 px-3 py-1 text-xs font-semibold">
+                      {{ m.status || '—' }}
+                    </span>
+                  }
+                </div>
+
+                <!-- Billable -->
+                <div class="col-span-2 text-center">
+                  @if ((m.billable ?? '').toLowerCase() === 'billable') {
+                    <span class="inline-flex items-center rounded-sm bg-slate-100 text-slate-700 px-3 py-1 text-xs font-semibold">
+                      BILLABLE
+                    </span>
+                  } @else if ((m.billable ?? '').toLowerCase() === 'non-billable') {
+                    <span class="inline-flex items-center rounded-sm bg-slate-100 text-slate-700 px-3 py-1 text-xs font-semibold">
+                      NON-BILLABLE
+                    </span>
+                  } @else { <span class="text-slate-400">—</span> }
+                </div>
+
+                <!-- Milestone count -->
+                <div class="col-span-1 text-right text-slate-900 font-bold">
+                  @if (m.currentMilestone != null && m.totalMilestone != null) {
+                    {{ m.currentMilestone }}/{{ m.totalMilestone }}
+                  } @else { — }
+                </div>
+
+                <!-- PM avatar + toggle -->
+                <div class="col-span-1">
+                  <div class="flex items-center justify-end gap-3">
+                    <img
+                      [src]="m.projectManager?.avatarUrl || 'assets/svg/profile_picture.svg'"
+                      alt="PM"
+                      class="h-8 w-8 rounded-full ring-2 ring-white object-cover"
+                    />
+                    <button
+                      type="button"
+                      class="p-1 rounded-full hover:bg-slate-100 transition"
+                      (click)="toggleRow(i)"
+                      aria-label="Toggle details"
+                    >
+                      <svg
+                        class="h-5 w-5 text-slate-700 transition-transform"
+                        [class.rotate-180]="expanded[i]"
+                        viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                              d="M5.23 7.21a.75.75 0 011.06.02L10 10.17l3.71-2.94a.75.75 0 111.06 1.06l-4.24 3.36a.75.75 0 01-.94 0L5.21 8.29a.75.75 0 01.02-1.08z"
+                              clip-rule="evenodd"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Divider when expanded -->
+              @if (expanded[i]) {
+                <div class="px-5">
+                  <div class="border-t border-slate-200"></div>
+                </div>
+              }
+
+              <!-- Expanded content -->
+              @if (expanded[i]) {
+                <div class="px-5 py-5">
+                  <div class="grid grid-cols-12 gap-6">
+                    <!-- Left: Timeline + Tech Lead -->
+                    <div class="col-span-12 md:col-span-6">
+                      <div>
+                        <div class="text-slate-500 text-sm font-semibold mb-1">Time line</div>
+                        <div class="text-slate-900 font-semibold">
+                          {{ m.startDate }} - {{ m.endDate }}
+                        </div>
+                      </div>
+
+                      <div class="mt-6">
+                        <div class="text-slate-500 text-sm font-semibold mb-2">Tech Lead</div>
+                        <div class="flex items-center gap-3">
+                          <img
+                            [src]="m.techLead?.avatarUrl || 'assets/svg/profile_picture.svg'"
+                            alt="Tech Lead"
+                            class="h-10 w-10 rounded-full ring-2 ring-white object-cover"
+                          />
+                          <div class="text-slate-900 font-semibold">
+                            {{ m.techLead?.name || 'N/A' }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Right: Resource count + Details directly under it -->
+                    <div class="col-span-12 md:col-span-6">
+                      <div>
+                        <div class="text-slate-500 text-sm font-semibold mb-1">Resource count</div>
+                        <div class="text-slate-900 font-semibold">
+                          {{ m.resourceCount ?? '—' }}
+                        </div>
+                      </div>
+
+                      <div class="mt-12 flex items-center">
+                        <button
+                          type="button"
+                          class="px-5 py-2 rounded-full bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 transition" (click)="goToProjectDetailsView()">
+                          Details
+                        </button>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: Sidebar -->
+  <aside class="col-span-12 xl:col-span-4 space-y-6 pr-6 xl:pr-8">
+    <!-- Client Information card -->
+    <app-client-information-card
+      [clientInformation]="projectDetailsWithMilestones?.clientInformation ?? null">
+    </app-client-information-card>
+
+    <!-- Key Individuals card -->
+    <div>
+      <app-key-individuals-card [config]="keyIndividualsConfig"></app-key-individuals-card>
+    </div>
+  </aside>
+</div>

@@ -1,0 +1,37 @@
+<!-- Use the correct modal component -->
+<app-add-work-log-modal
+  [show]="showAddModal"
+  (onClose)="closeAddModal()"
+  (onWorkLogAdded)="onWorkLogAdded($event)">
+</app-add-work-log-modal>
+
+<div class="rounded-3xl border border-[#EAEAEA] p-8 bg-white shadow-[0_0_16px_rgba(0,0,0,0.08)] my-5">
+
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-[32px] font-bold text-[#0F172A]">Work Logs</h2>
+
+    <div class="flex items-center gap-4">
+      <!-- Add Work Log Button -->
+<!--      <button-->
+<!--        (click)="openAddModal()"-->
+<!--        class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500">-->
+<!--        + Add Work Log-->
+<!--      </button>-->
+
+      <app-view-toggle
+        [config]="{ selectedView: selectedView, canAccessTeamView: canAccessTeamView }"
+        (viewChange)="onHeaderViewChange($event)"
+      ></app-view-toggle>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <app-title-with-button></app-title-with-button>
+  </div>
+
+  @if (selectedView === 'team') {
+    <app-work-logs-team-view [workLogAddedTrigger]="workLogAddedTrigger"></app-work-logs-team-view>
+  } @else {
+    <app-work-logs-individual-view [workLogAddedTrigger]="workLogAddedTrigger"></app-work-logs-individual-view>
+  }
+</div>

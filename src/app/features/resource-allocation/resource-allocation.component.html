@@ -1,0 +1,343 @@
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-[32px] font-bold text-[#0F172A]">Resource Allocation</h2>
+
+  <app-view-toggle
+    [config]="{ selectedView: selectedView(), canAccessTeamView: canAccessTeamView() }"
+    (viewChange)="selectedView.set($event)"
+  ></app-view-toggle>
+</div>
+
+@if (selectedView() === 'team') {
+  <app-reusable-tabs
+    [tabs]="[
+                { label: 'Resource Allocation', value: 'resource' },
+                { label: 'Exception List', value: 'exception' }
+            ]"
+    [selected]="selectedTab()"
+    (tabChange)="selectedTab.set($event)"
+  ></app-reusable-tabs>
+}
+
+<div class="bg-white shadow rounded-xl p-6">
+  @if (isLoadingData()) {
+    <div class="flex justify-center items-center p-12">
+      <div class="text-center">
+        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mb-4"></div>
+        <p class="text-gray-600">Loading allocations...</p>
+      </div>
+    </div>
+  } @else if (hasNoData()) {
+    <div class="flex justify-center items-center p-12">
+      <p class="text-gray-600 text-lg">No data found</p>
+    </div>
+  } @else {
+    @if (
+
+      (selectedView() === 'individual') ||
+      (selectedView() === 'team' && selectedTab() === 'resource')) {
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="flex items-center w-full sm:w-64 relative">
+          <input
+            type="text"
+            [(ngModel)]="searchTerm"
+            (input)="onSearch()"
+            placeholder="Search Project"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+          />
+          <svg
+            class="w-5 h-5 text-gray-400 absolute right-3"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.6 3.6a7.5 7.5 0 0013.05 13.05z"
+            />
+          </svg>
+        </div>
+
+        <div class="flex items-center justify-between gap-16">
+          <div class="flex items-center gap-2">
+            <app-reusable-dropdown
+              [config]="{ label: '', placeholder: 'All Units', options: unitsOptions }"
+              (selectionChange)="onUnitChange($event)">
+            </app-reusable-dropdown>
+
+            <app-reusable-dropdown
+              [config]="{ label: '', placeholder: 'All Projects', options: projectsOptions }"
+              (selectionChange)="onProjectChange($event)">
+            </app-reusable-dropdown>
+
+            <app-reusable-dropdown
+              [config]="{ label: '', placeholder: 'All Team Leads', options: teamLeadsOptions }"
+              (selectionChange)="onTeamLeadChange($event)">
+            </app-reusable-dropdown>
+
+            <app-reusable-dropdown
+              [config]="{ label: '', placeholder: selectedYear || '2025', options: yearOptions }"
+              (selectionChange)="onYearChange($event)">
+            </app-reusable-dropdown>
+          </div>
+
+          @if (selectedView() === 'team') {
+            <app-primary-button
+              [config]="{
+                                    label: 'Add Exception',
+                                    iconLeft: 'assets/svg/plus.svg',
+                                    textColor: 'text-white'
+                                }"
+              (onClick)="addException()">
+            </app-primary-button>
+          }
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+        <table class="w-full text-sm">
+          <thead>
+          <tr class="text-[#0F172A] border-b font-bold bg-[#F1F5F9]">
+            <th class="px-4 py-3 text-left">
+              @if (selectedView() === 'team') {
+                Members
+              } @else {
+                Projects
+              }
+            </th>
+            @for (month of months; track month) {
+              <th class="px-3 py-3 text-center">{{ month }}</th>
+            }
+            <th class="px-3 py-3">µ</th>
+          </tr>
+          </thead>
+
+          <tbody>
+            @if (selectedView() === 'individual') {
+              <tr class="font-bold border-b">
+                <td class="px-4 py-3 text-left">Total</td>
+                @for (month of months; track month; let i = $index) {
+                  <td
+                    class="px-3 py-2 text-center"
+                    [ngClass]="{ 'bg-[#F1F5F9]': isCurrentMonth(i) }"
+                  >
+                    {{ calculateColumnTotal(i) }}%
+                  </td>
+                }
+                <td class="px-3 py-2 font-bold text-center">
+                  {{ calculateOverallAverage() }}%
+                </td>
+              </tr>
+
+              @for (project of filteredProjects(); track project.id) {
+                <tr class="border-b hover:bg-gray-50 text-gray-700 text-center">
+                  <td class="px-4 py-3 font-medium text-left text-[#4338CA]">
+                    {{ project.name }}
+                  </td>
+
+                  @for (value of project.allocations; track $index; let i = $index) {
+                    <td
+                      class="px-3 py-2"
+                      [ngClass]="{
+                                                    'bg-[#F1F5F9]': isCurrentMonth(i),
+
+                                                }"
+                    >
+                      <div class="relative inline-block">
+                        <ng-container *ngIf="isEditableForIndividual(i); else readOnlyCell">
+                          <input
+                            [value]="value"
+                            (input)="updateValue(project, i, $event)"
+                            class="w-12 px-2 py-1 text-center rounded border border-primary"
+                            type="number"
+                            min="0"
+                            max="100"
+                          />
+                        </ng-container>
+
+                        <ng-template #readOnlyCell>
+                          <span class="text-gray-500">{{ value }}%</span>
+                        </ng-template>
+                      </div>
+
+                    </td>
+                  }
+
+                  <td class="px-3 py-3 font-semibold">
+                    {{ calculateTotal(project) }}%
+                  </td>
+                </tr>
+              }
+
+              <tr class="bg-[#F5EFFC] font-semibold text-gray-800 text-center">
+                <td class="px-12 py-3 text-left">Bench</td>
+                @for (alloc of benchAllocations(); track $index) {
+                  <td class="px-3 py-3">{{ alloc }}%</td>
+                }
+                <td class="px-3 py-3">
+                  {{ getBenchAverage(benchAllocations()) }}%
+                </td>
+              </tr>
+            }
+
+            @if (selectedView() === 'team') {
+              @for (member of filteredMembers(); track member.id) {
+                <tr class="border-b hover:bg-gray-50 text-gray-700 text-center">
+                  <td class="px-4 py-3 text-left flex items-center gap-2">
+                    <button
+                      class="w-5 h-5 flex items-center justify-center"
+                      (click)="toggleMemberExpansion(member)"
+                    >
+                      @if (member.expanded) {
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
+                             viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 9l-7 7-7-7"/>
+                        </svg>
+                      } @else {
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
+                             viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 5l7 7-7 7"/>
+                        </svg>
+                      }
+                    </button>
+
+                    <img [src]="member.avatarUrl" alt="avatar" class="w-8 h-8 rounded-full"/>
+
+                    <div>
+                      <div class="font-medium"> {{ member.name }}</div>
+                      <div class="text-xs text-gray-500">
+                        {{ member.employeeId }} • {{ member.role }}
+                      </div>
+                      <div class="text-xs text-gray-400">
+                        {{ member.projects.length }} projects
+                      </div>
+                    </div>
+                  </td>
+
+                  @for (value of getMemberMonthlyAllocations(member); track $index; let i = $index) {
+                    <td
+                      class="px-3 py-2 font-bold"
+                      [ngClass]="{ 'bg-[#F1F5F9]': isCurrentMonth(i) }"
+                    >
+                      <span>{{ value }}%</span>
+                    </td>
+                  }
+
+                  <td class="px-3 py-3 font-semibold">
+                    {{ getMemberAverage(member) }}%
+                  </td>
+                </tr>
+
+                @if (member.expanded) {
+                  @for (project of member.projects; track project.id) {
+                    <tr class="border-b hover:bg-gray-50 text-gray-700 text-center">
+                      <td class="px-12 py-3 font-medium text-left text-[#4338CA]">
+                        {{ project.name }}
+                      </td>
+
+                      @for (value of project.allocations; track $index; let i = $index) {
+                        <td
+                          class="px-3 py-2"
+                          [ngClass]="{ 'bg-[#F1F5F9]': isCurrentMonth(i) }"
+                        >
+                          <ng-container *ngIf="isEditableForTeam(i); else readOnlyTeamCell">
+                            <input
+                              [value]="value"
+                              (input)="updateMemberProjectValue(member, project, i, $event)"
+                              class="w-14 px-2 py-1 text-center rounded border border-primary"
+                              type="number"
+                              min="0"
+                              max="100"
+                            />
+                          </ng-container>
+
+                          <ng-template #readOnlyTeamCell>
+                            <span class="text-gray-500">{{ value }}%</span>
+                          </ng-template>
+                        </td>
+                      }
+
+                      <td class="px-3 py-3 font-semibold">
+                        {{ getMemberAverage(member) }}%
+                      </td>
+                    </tr>
+                  }
+
+                  <tr class="bg-[#F5EFFC] font-semibold text-gray-800 text-center">
+                    <td class="px-12 py-3 text-left">Bench</td>
+
+                    @for (alloc of memberBenchAllocations(member); track $index) {
+                      <td class="px-3 py-3">
+                        {{ alloc }}%
+                      </td>
+                    }
+
+                    <td class="px-3 py-3">
+                      {{ getMemberBenchAverage(member) }}%
+                    </td>
+                  </tr>
+                }
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex justify-between items-center mt-6">
+        <div class="text-sm text-gray-600">
+          @if (isSaveEnabled()) {
+            <span class="font-medium text-purple-600">
+                            {{ getPendingChangesCount() }} change(s) pending
+                        </span>
+          }
+        </div>
+
+        <div class="flex gap-3">
+          @if (isSaveEnabled()) {
+            <button
+              (click)="cancelChanges()"
+              class="px-5 py-2 rounded-3xl border border-gray-300 hover:bg-gray-50 text-gray-700 font-bold transition-colors"
+            >
+              Cancel
+            </button>
+          }
+
+          <button
+            (click)="updateAllocation()"
+            [disabled]="!isSaveEnabled() || isSaving()"
+            [ngClass]="{
+                                'opacity-30 cursor-not-allowed': !isSaveEnabled() || isSaving(),
+                                'hover:bg-purple-600': isSaveEnabled() && !isSaving()
+                            }"
+            class="px-5 py-2 rounded-3xl bg-primary text-white font-bold transition-colors"
+          >
+            @if (isSaving()) {
+              <span class="flex items-center gap-2">
+                                <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                     viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                            stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor"
+                                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                Saving...
+                            </span>
+            } @else {
+              Update Allocation
+            }
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (selectedView() === 'team' &&
+    selectedTab() === 'exception') {
+      <div class="flex justify-center items-center p-12">
+        <p class="text-gray-600 text-lg">Exception List - Coming Soon</p>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,48 @@
+
+<div class="grid grid-cols-3 gap-4">
+  <div class="col-span-2 p-4 rounded-lg">
+    <div>
+      <app-review-project-info [project]="projectInfo"></app-review-project-info>
+    </div>
+    <div class="bg-white px-6 my-3 pt-4 rounded-2xl overflow-y-auto">
+      <app-title [config]="timelineTitle"></app-title>
+      <app-review-project-timeline [config]="projectTimelineInfo"></app-review-project-timeline>
+    </div>
+    <div class="bg-white px-6 my-3 pt-4 rounded-2xl overflow-y-auto">
+      <app-title [config]="milestoneTitle"></app-title>
+    <div class="space-y-4 my-5">
+      @for (milestone of milestones(); track milestone.id) {
+        <app-timeline-card
+          [milestone]="milestone"
+          (action)="onCardClick($event)"
+        ></app-timeline-card>
+      }
+    </div>
+    </div>
+    <div class="bg-white px-6 my-3 pt-4 rounded-2xl overflow-y-auto">
+      <app-title [config]="timeAssignment"></app-title>
+       <div class="py-4">
+         <app-data-table
+           [config]="timeAssignTableConfig">
+         </app-data-table>
+       </div>
+    </div>
+  </div>
+
+  <!-- Second Column (1/3 width) -->
+  <div class="col-span-1 rounded-lg">
+    <div class="bg-white px-6 my-3 pt-4 rounded-2xl overflow-y-auto">
+      <app-title [config]="clientInfoTitle"></app-title>
+      <div class="py-4">
+        <app-review-client-info [config]="clientInfo"></app-review-client-info>
+      </div>
+    </div>
+    <div class="bg-white px-6 my-3 pt-4 rounded-2xl overflow-y-auto">
+      <app-title [config]="keyIndividual"></app-title>
+      <div class="py-4">
+      <app-review-key-individuals [config]="keyIndividualInfo"></app-review-key-individuals>
+    </div>
+    </div>
+
+  </div>
+</div>

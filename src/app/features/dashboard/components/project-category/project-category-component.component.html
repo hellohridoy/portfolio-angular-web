@@ -1,0 +1,18 @@
+<div class="flex items-center gap-2">
+  <!-- Project name -->
+  @if (project.category) {
+    <span
+      class="inline-block rounded-[300px] opacity-100"
+      [class]="getCategoryClass(project.category)"
+      style="width:6px; height:16px;"
+    ></span>
+  }
+  <span
+    class="font-manrope font-bold text-[14px] leading-[100%] tracking-[-0.01em] align-middle text-[#0F172A]"
+  >
+    {{ project.name }}
+  </span>
+
+  <!-- Colored circle/box -->
+
+</div>

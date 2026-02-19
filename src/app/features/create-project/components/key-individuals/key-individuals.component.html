@@ -1,0 +1,37 @@
+<div><app-title [config]="titleConfig"></app-title></div>
+<div class="rounded-3xl border border-[#EAEAEA] p-8 bg-white">
+  <form class="flex flex-col gap-2" [formGroup]="filterForm">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+      <app-reusable-dropdown
+        [config]="{ label: 'Capture Manager', placeholder: 'Select', options: getDropdownOptions('captureManager') }"
+        (selectionChange)="onSelectionChange('captureManager', $event)">
+      </app-reusable-dropdown>
+      <app-reusable-dropdown
+        [config]="{ label: 'Project Manager', placeholder: 'Select', options: getDropdownOptions('projectManager') }"
+        (selectionChange)="onSelectionChange('projectManager', $event)">
+      </app-reusable-dropdown>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+      <app-reusable-dropdown
+        [config]="{ label: 'Delivery Manager', placeholder: 'Select', options: getDropdownOptions('deliveryManager') }"
+        (selectionChange)="onSelectionChange('deliveryManager', $event)">
+      </app-reusable-dropdown>
+      <app-reusable-dropdown
+        [config]="{ label: 'BA Lead', placeholder: 'Select', options: getDropdownOptions('baLead') }"
+        (selectionChange)="onSelectionChange('baLead', $event)">
+      </app-reusable-dropdown>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+      <app-reusable-dropdown
+        [config]="{ label: 'Tech Lead', placeholder: 'Select', options: getDropdownOptions('techLead') }"
+        (selectionChange)="onSelectionChange('techLead', $event)">
+      </app-reusable-dropdown>
+      <app-reusable-dropdown
+        [config]="{ label: 'QA Lead', placeholder: 'Select', options: getDropdownOptions('qaLead') }"
+        (selectionChange)="onSelectionChange('qaLead', $event)">
+      </app-reusable-dropdown>
+    </div>
+  </form>
+
+</div>

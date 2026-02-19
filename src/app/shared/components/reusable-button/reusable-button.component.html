@@ -1,0 +1,56 @@
+<button
+  [attr.type]="config.type || 'button'"
+  (click)="onButtonClick()"
+  [class]="buttonClasses.join(' ')"
+  [style]="buttonStyles"
+  [disabled]="config.disabled"
+>
+  <!-- SVG Icon Left or Only -->
+  @if (config.svgIcon && (config.svgIconPosition === 'left' || config.svgIconPosition === 'only' || !config.svgIconPosition)) {
+    <img 
+      [src]="config.svgIcon" 
+      [alt]="config.iconAlt || 'icon'" 
+      class="w-4 h-4" 
+      [style.width.px]="config.iconWidth || 16"
+      [style.height.px]="config.iconHeight || 16"
+    />
+  }
+
+  <!-- Regular Icon Left -->
+  @if (config.iconLeft && !config.svgIcon) {
+    <img 
+      [src]="config.iconLeft" 
+      [alt]="config.iconAlt || 'icon'" 
+      class="w-4 h-4" 
+      [style.width.px]="config.iconWidth || 16"
+      [style.height.px]="config.iconHeight || 16"
+    />
+  }
+  
+  <!-- Label - Hide if svgIconPosition is 'only' -->
+  @if (config.label && config.svgIconPosition !== 'only') {
+    <span>{{ config.label }}</span>
+  }
+
+  <!-- SVG Icon Right -->
+  @if (config.svgIcon && config.svgIconPosition === 'right') {
+    <img 
+      [src]="config.svgIcon" 
+      [alt]="config.iconAlt || 'icon'" 
+      class="w-4 h-4" 
+      [style.width.px]="config.iconWidth || 16"
+      [style.height.px]="config.iconHeight || 16"
+    />
+  }
+  
+  <!-- Regular Icon Right -->
+  @if (config.iconRight && !config.svgIcon) {
+    <img 
+      [src]="config.iconRight" 
+      [alt]="config.iconAlt || 'icon'" 
+      class="w-4 h-4" 
+      [style.width.px]="config.iconWidth || 16"
+      [style.height.px]="config.iconHeight || 16"
+    />
+  }
+</button>

@@ -1,0 +1,76 @@
+.controls {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 220px auto;
+  margin-bottom: 14px;
+}
+
+.controls input,
+.controls select {
+  background: #fffaf2;
+  border: 1px solid #d6cdbc;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.controls button {
+  background: linear-gradient(135deg, #f16e2d, #f47d43);
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 800;
+  padding: 0 14px;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  background: #fffaf2;
+  border: 1px solid #ddd2c1;
+  border-radius: 18px;
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+}
+
+.tag {
+  background: #e9f0fe;
+  border-radius: 999px;
+  color: #2f61b8;
+  display: inline-block;
+  font-size: 0.79rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  width: fit-content;
+}
+
+.links {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.links a {
+  color: #2e7ef9;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+h3,
+p {
+  margin: 0;
+}
+
+p { color: #5f6570; }
+
+@media (max-width: 980px) {
+  .grid,
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}

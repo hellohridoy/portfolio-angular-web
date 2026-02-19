@@ -1,0 +1,25 @@
+<div class="flex justify-between items-center px-6 py-4  w-full max-w-5xl mx-auto">
+  <ng-container *ngFor="let step of steps; let i = index">
+    <div class="flex flex-col items-center flex-1">
+      <!-- Step circle -->
+      <div
+        class="w-6 h-6 flex items-center justify-center rounded-full font-bold transition cursor-pointer border text-xs"
+        [ngClass]="{
+          'bg-primary text-white border-primary': currentStep === i,
+          'bg-gray-200 text-secondary border-secondary-borderColor': currentStep !== i
+        }"
+        (click)="goToStep(i)"
+      >
+        {{ i + 1 }}
+      </div>
+
+      <!-- Step label -->
+      <span
+        class="mt-2 text-xs text-primary-projectsFontColor font-bold text-center truncate"
+        [class.text-purple-600]="currentStep === i"
+      >
+        {{ step }}
+      </span>
+    </div>
+  </ng-container>
+</div>

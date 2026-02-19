@@ -1,0 +1,45 @@
+<div
+        class="flex justify-between bg-white border border-[#E2E8F0] rounded-xl p-4 my-3 gap-12"
+>
+    <!-- Left Section -->
+    <div class="flex items-center gap-2 flex-1">
+        <h3 class=" text-[#0F172A] text-sm font-bold">
+            {{ milestone.title }}
+        </h3>
+        <span
+                class="text-[8px] font-extrabold px-2 py-1 rounded-md bg-yellow-100 text-yellow-900"
+        >
+      {{ milestone.status }}
+    </span>
+    </div>
+
+    <!-- Right Section -->
+    <div class="flex items-center justify-end flex-1 gap-16 px-6">
+  <span
+          class="px-2 py-1 rounded bg-green-200 text-green-900 text-[8px] font-extrabold"
+  >
+    {{ milestone.percentage }}%
+  </span>
+
+        <div class="flex items-center gap-2 w-32">
+            <div class="w-full bg-[#F5EFFC] rounded-full h-2">
+                <div
+                        class="bg-primary h-2 rounded-full"
+                        [style.width.%]="milestone.progress"
+                ></div>
+            </div>
+            <span class="text-[8px] font-extrabold text-gray-600">
+      {{ milestone.progress }}%
+    </span>
+        </div>
+
+        <button (click)="onClick()">
+            <img
+                    src="assets/svg/right-arrow.svg"
+                    class="w-2 h-2"
+                    alt="arrow"
+            />
+        </button>
+    </div>
+
+</div>

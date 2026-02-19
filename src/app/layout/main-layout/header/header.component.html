@@ -1,0 +1,38 @@
+<header class="bg-white text-white px-12 py-2 flex items-center justify-end shadow-sm">
+
+  <div class="flex items-center gap-4">
+    <!-- Notification -->
+    <div class="notification-wrapper flex items-center justify-center">
+      <button (click)="onNotificationIconClick()" class="relative flex items-center justify-center">
+        <img ngSrc="assets/svg/notification.svg" alt="Notifications" class="w-6 h-6" height="32" width="32">
+<!--        <span class="badge absolute -top-2 -right-2 bg-red-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">-->
+<!--          {{0}}-->
+<!--        </span>-->
+      </button>
+
+      <app-notification-details
+        [isVisible]="showNotificationPanel"
+        (close)="showNotificationPanel = false">
+      </app-notification-details>
+    </div>
+
+    <!-- Profile -->
+    <div class="flex items-center space-x-4">
+      <button
+        (click)="onProfileClick()"
+        class="flex items-center justify-center p-2 bg-transparent transition-colors duration-200"
+      >
+        <img
+          ngSrc="../../../../assets/images/default-avatar.jpg"
+          alt="User Avatar"
+          class="w-8 h-8 object-cover rounded-full"
+          height="32" width="32">
+      </button>
+
+      <div class="text-left hidden md:block">
+        <div class="text-[16px] font-[700] text-[#0F172A]">{{ userName }}</div>
+        <div class="text-[12px] text-[#64748B]">{{ userRole }}</div>
+      </div>
+    </div>
+  </div>
+</header>

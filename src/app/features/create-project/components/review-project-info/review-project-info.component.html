@@ -1,0 +1,54 @@
+<div class="bg-white px-6 mb-2 rounded-2xl overflow-y-auto">
+  <div class="grid grid-cols-3 gap-6 mt-6">
+    @for (info of mainInfo; track info.label.title) {
+      <div>
+        <app-title [config]="info.label"></app-title>
+        <app-review-card-text [config]="info.value"></app-review-card-text>
+      </div>
+    }
+  </div>
+
+  <div class="grid grid-cols-3 gap-6 mt-6">
+    @for (info of chipInfo; track info.label.title) {
+      <div>
+        <app-title [config]="info.label"></app-title>
+        <span
+          class="px-3 py-1 rounded-full text-[8px] font-extrabold uppercase tracking-[1px]"
+          [ngClass]="getChipClasses(info.value.title)">
+        {{ info.value.title }}
+      </span>
+      </div>
+    }
+  </div>
+
+  <div class="my-5">
+    <app-title [config]="problemStatementLabel"></app-title>
+    <p class="text-[#64748B] text-sm font-medium leading-normal">{{ project.problemStatement }}</p>
+  </div>
+
+  <div class="my-5">
+    <app-title [config]="others"></app-title>
+  </div>
+
+  <div class="my-5 grid grid-cols-2 gap-6">
+    @for (info of otherInfo; track info.label.title) {
+      <div>
+        <app-title [config]="info.label"></app-title>
+
+        @if (info.isLink) {
+          <a [href]="info.value.title" target="_blank">
+            <app-review-card-text [config]="info.value"></app-review-card-text>
+          </a>
+        } @else {
+          <app-review-card-text [config]="info.value"></app-review-card-text>
+        }
+      </div>
+    }
+  </div>
+  <div class="mb-4">
+    <app-title [config]="jiraLink"></app-title>
+    <a [href]="project.jiraLink" target="_blank">
+      <app-review-card-text [config]="jiraLinkInfo"></app-review-card-text>
+    </a>
+  </div>
+</div>

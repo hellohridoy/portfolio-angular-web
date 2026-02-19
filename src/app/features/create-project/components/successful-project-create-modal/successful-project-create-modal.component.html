@@ -1,0 +1,12 @@
+<app-modal
+  class="no-header-border"
+  [config]="modalConfig"
+  (onClose)="handleModalClose()"
+  >
+  <div class="flex flex-col justify-center items-center space-x-4 pb-16">
+    <img src="assets/svg/success.svg" alt="success">
+    <h1 class="font-bold text-[#1C1A26] text-[32px] text-center my-2">Successfully Created</h1>
+    <h1 class="font-medium text-[#64748B] text-sm text-center">Project has been successfully created.</h1>
+  </div>
+
+</app-modal>

@@ -1,0 +1,8 @@
+<div>
+  @for (info of mainInfo; track info.label.title) {
+    <div class="py-2">
+      <app-title [config]="info.label"></app-title>
+      <app-review-card-text [config]="info.value"></app-review-card-text>
+    </div>
+  }
+</div>

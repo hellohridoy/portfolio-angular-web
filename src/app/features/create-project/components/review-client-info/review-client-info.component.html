@@ -1,0 +1,34 @@
+<div>
+  <!-- Company Info -->
+  <div>
+    <h2 class="font-bold text-sm text-[#0F172A] pb-1">{{ config.name }}</h2>
+    <p class="text-sm text-[#64748B] font-bold pb-1">{{ config.industry }}</p>
+    <p class="text-sm text-[#64748B] font-bold pb-1">{{ config.address }}</p>
+    <a [href]="'https://' + config.website" target="_blank"
+       class="text-[#4338CA] font-bold text-sm">
+      {{ config.website }}
+    </a>
+  </div>
+
+  <!-- Contact Persons -->
+  <div class="mt-4 border-t border-[#F2F2F3] pt-4">
+    <h3 class="font-bold text-[#1C1A26] mb-4">Contact Persons</h3>
+    @for (person of config.contacts; track person.name) {
+      <div class="mb-4">
+        <p class="text-sm text-[#0F172A] font-bold flex items-center pb-1 gap-3">
+          <img src="assets/svg/person.svg" alt="phone"> {{ person.name }}
+        </p>
+        <p class="text-sm text-[#64748B] font-bold flex items-center pb-1 gap-3">
+          <img src="assets/svg/phone.svg" alt="phone"> {{ person.phone }}
+        </p>
+        <p class="text-sm text-[#64748B] font-bold flex items-center pb-1 gap-3">
+          <img src="assets/svg/idCard.svg" alt="Logo"> {{ person.designation }}
+        </p>
+        <p class="text-sm text-[#64748B] font-bold flex items-center pb-1 gap-3">
+           <img src="assets/svg/mail.svg" alt="Logo"> {{ person.email }}
+        </p>
+      </div>
+    }
+
+  </div>
+</div>

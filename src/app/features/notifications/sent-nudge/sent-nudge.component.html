@@ -1,0 +1,42 @@
+<div class="overlay" *ngIf="isVisible" (click)="onClose()">
+  <div class="send-nudge-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">Send Nudge</h2>
+      <button class="close-button" (click)="onClose()" aria-label="Close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="options-container">
+        <div
+          class="option-card"
+          *ngFor="let option of nudgeOptions"
+          [class.selected]="option.checked"
+          (click)="toggleOption(option)"
+        >
+          <input
+            type="checkbox"
+            [id]="option.id"
+            [checked]="option.checked"
+            (change)="toggleOption(option)"
+            (click)="$event.stopPropagation()"
+            class="option-checkbox"
+          />
+          <label [for]="option.id" class="option-label">
+            <span class="option-text">{{ option.label }}</span>
+            <span class="option-icon">{{ option.icon }}</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="send-button" (click)="onSend()">
+        Send
+      </button>
+    </div>
+  </div>
+</div>

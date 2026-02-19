@@ -1,0 +1,305 @@
+<div class="rounded-3xl border border-[#EAEAEA] p-8 bg-white shadow-[0_0_16px_rgba(0,0,0,0.08)]">
+    <div class="w-full mx-auto">
+        <div class="bg-white rounded-lg shadow-lg">
+            <!-- Header -->
+            <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                <div class="flex items-center gap-3 mb-4 sm:mb-0">
+                    <h1 class="text-xl font-bold text-slate-800">Resource Overview</h1>
+                    <span class="bg-blue-100 text-blue-600 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        REPORTEES-{{ reporteesCount }}
+                    </span>
+                </div>
+                <div class="relative w-full sm:w-auto">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                    <input
+                        class="w-full sm:w-64 pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-md focus:ring-2 focus:ring-primary focus:border-primary placeholder-slate-400 text-slate-700"
+                        placeholder="Search resource" type="text" [ngModel]="searchTerm()"
+                        (ngModelChange)="searchTerm.set($event)" />
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <!-- Table Header -->
+                    <thead class="border-b border-slate-200">
+                        <tr>
+                            <th
+                                class="px-4 py-3 text-left text-xs text-[#0F172A] bg-[#F1F5F9] overflow-hidden font-bold text-sm pl-5">
+                                Name</th>
+                            <th
+                                class="px-4 py-3 text-left text-xs text-[#0F172A] bg-[#F1F5F9] overflow-hidden font-bold text-sm pl-5">
+                                Role</th>
+                            <th
+                                class="px-4 py-3 text-left text-xs text-[#0F172A] bg-[#F1F5F9] overflow-hidden font-bold text-sm pl-5">
+                                Allocation</th>
+                            <th
+                                class="px-4 py-3 text-left text-xs text-[#0F172A] bg-[#F1F5F9] overflow-hidden font-bold text-sm pl-5">
+                                Assigned Project</th>
+                            <th
+                                class="px-4 py-3 text-left text-xs text-[#0F172A] bg-[#F1F5F9] overflow-hidden font-bold text-sm pl-5">
+                                Logged/Planned</th>
+                            <th
+                                class="px-4 py-3 text-left text-xs text-[#0F172A] bg-[#F1F5F9] overflow-hidden font-bold text-sm pl-5">
+                                Utilization</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Table Body -->
+                    <tbody>
+                        @for (resource of filteredResources(); track resource.id) {
+                        <tr class="border-b border-slate-200">
+                            <!-- Name Column -->
+                            <td class="px-4 py-4 whitespace-nowrap relative">
+                                <!-- Level 0: No hierarchy lines, just name -->
+                                @if (resource.level === 0) {
+                                <span class="text-primary font-medium cursor-pointer hover:underline"
+                                    (click)="navigateToUserDashboard(resource, $event)">
+                                    {{ resource.name }}
+                                </span>
+                                @if (resource.badge) {
+                                <span
+                                    class="bg-blue-100 text-blue-500 text-xs font-semibold px-2 py-0.5 rounded-full ml-2">
+                                    {{ resource.badge }}
+                                </span>
+                                }
+                                }
+
+                                <!-- Level 1: First level children -->
+                                @if (resource.level === 1) {
+                                <!-- Vertical line (full height if has next sibling, half if last) -->
+                                @if (hasNextSibling(resource)) {
+                                <div class="absolute left-0 top-0 h-full w-px bg-slate-200"
+                                    style="left: calc(1rem + 12px)"></div>
+                                } @else {
+                                <div class="absolute left-0 top-0 h-1/2 w-px bg-slate-200"
+                                    style="left: calc(1rem + 12px)"></div>
+                                }
+
+                                <!--                    &lt;!&ndash; Horizontal line &ndash;&gt;-->
+                                <!--                    <div class="absolute left-0 top-1/2 h-px w-8 bg-slate-200"-->
+                                <!--                         style="left: calc(1rem + 12px)"></div>-->
+                                <div style="left: calc(1rem + 12px)"
+                                    class="absolute top-3/2 left-0 h-[14px] w-[24px] rounded-bl-full border-[2px] border-slate-200 border-t-transparent border-r-transparent">
+                                </div>
+
+                                <!-- Content with icon -->
+                                <div class="flex items-center gap-2 ml-8">
+                                    @if (resource.hasChildren) {
+                                    <span
+                                        class="material-symbols-outlined text-slate-400 text-lg cursor-pointer hover:text-slate-600"
+                                        (click)="toggleExpand(resource)">
+                                        {{ resource.expanded ? 'remove_circle_outline' : 'add_circle_outline' }}
+                                    </span>
+                                    } @else {
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                    }
+
+                                    <span class="text-primary font-medium cursor-pointer hover:underline"
+                                        (click)="navigateToUserDashboard(resource, $event)">
+                                        {{ resource.name }}
+                                    </span>
+
+                                    @if (resource.badge) {
+                                    <span
+                                        class="bg-blue-100 text-blue-500 text-xs font-semibold px-2 py-0.5 rounded-full">
+                                        {{ resource.badge }}
+                                    </span>
+                                    }
+                                </div>
+                                }
+
+                                <!-- Level 2: Second level children -->
+                                @if (resource.level === 2) {
+                                <!-- Parent vertical line -->
+                                <div class="absolute left-0 top-0 h-full w-px bg-slate-200"
+                                    style="left: calc(1rem + 12px)"></div>
+
+                                <!-- Current level vertical line -->
+                                @if (hasNextSibling(resource)) {
+                                <div class="absolute left-0 top-0 h-full w-px bg-slate-200"
+                                    style="left: calc(1rem + 12px + 32px)"></div>
+                                } @else {
+                                <div class="absolute left-0 top-0 h-[16px] w-px bg-slate-200"
+                                    style="left: calc(1rem + 12px + 32px)"></div>
+                                }
+
+                                <!--                    &lt;!&ndash; Horizontal line &ndash;&gt;-->
+                                <!--                    <div class="absolute left-0 top-1/2 h-px w-8 bg-slate-200"-->
+                                <!--                         style="left: calc(1rem + 12px + 32px)"></div>-->
+                                <div style="left: calc(1rem + 12px + 32px)"
+                                    class="absolute top-3/2 left-0 h-[14px] w-[24px] rounded-bl-full border-[2px] border-slate-200 border-t-transparent border-r-transparent">
+                                </div>
+
+                                <!-- Content with icon -->
+                                <div class="flex items-center gap-2 ml-16">
+                                    @if (resource.hasChildren) {
+                                    <span
+                                        class="material-symbols-outlined text-slate-400 text-lg cursor-pointer hover:text-slate-600"
+                                        (click)="toggleExpand(resource)">
+                                        {{ resource.expanded ? 'remove_circle_outline' : 'add_circle_outline' }}
+                                    </span>
+                                    } @else {
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                    }
+
+                                    <span class="text-primary font-medium cursor-pointer hover:underline"
+                                        (click)="navigateToUserDashboard(resource, $event)">
+                                        {{ resource.name }}
+                                    </span>
+
+                                    @if (resource.badge) {
+                                    <span
+                                        class="bg-blue-100 text-blue-500 text-xs font-semibold px-2 py-0.5 rounded-full">
+                                        {{ resource.badge }}
+                                    </span>
+                                    }
+                                </div>
+                                }
+
+                                <!-- Level 3: Third level children -->
+                                @if (resource.level === 3) {
+                                <!-- Grandparent vertical line -->
+                                <div class="absolute left-0 top-0 h-full w-px bg-slate-200"
+                                    style="left: calc(1rem + 12px)"></div>
+
+                                <!-- Parent vertical line -->
+                                <div class="absolute left-0 top-0 h-full w-px bg-slate-200"
+                                    style="left: calc(1rem + 12px + 32px)"></div>
+
+                                <!-- Current level vertical line -->
+                                @if (hasNextSibling(resource)) {
+                                <div class="absolute left-0 top-0 h-full w-px bg-slate-200"
+                                    style="left: calc(1rem + 12px + 64px)"></div>
+                                } @else {
+                                <div class="absolute left-0 top-0 h-1/2 w-px bg-slate-200"
+                                    style="left: calc(1rem + 12px + 64px)"></div>
+                                }
+
+                                <!-- Horizontal line -->
+                                <div class="absolute left-0 top-1/2 h-px w-8 bg-slate-200"
+                                    style="left: calc(1rem + 12px + 64px)"></div>
+
+                                <!-- Content with icon -->
+                                <div class="flex items-center gap-2 ml-24">
+                                    @if (resource.hasChildren) {
+                                    <span
+                                        class="material-symbols-outlined text-slate-400 text-lg cursor-pointer hover:text-slate-600"
+                                        (click)="toggleExpand(resource)">
+                                        {{ resource.expanded ? 'remove_circle_outline' : 'add_circle_outline' }}
+                                    </span>
+                                    } @else {
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                    }
+
+                                    <span class="text-primary font-medium cursor-pointer hover:underline"
+                                        (click)="navigateToUserDashboard(resource, $event)">
+                                        {{ resource.name }}
+                                    </span>
+
+                                    @if (resource.badge) {
+                                    <span
+                                        class="bg-blue-100 text-blue-500 text-xs font-semibold px-2 py-0.5 rounded-full">
+                                        {{ resource.badge }}
+                                    </span>
+                                    }
+                                </div>
+                                }
+
+                                <!-- Level 4+: Fourth level and beyond (generic handler) -->
+                                @if (resource.level >= 4) {
+                                <!-- Draw all parent lines -->
+                                @for (i of getParentLevelsArray(resource.level); track i) {
+                                <div class="absolute left-0 top-0 h-full w-px bg-slate-200"
+                                    [style.left]="'calc(1rem + 12px + ' + (i * 32) + 'px)'"></div>
+                                }
+
+                                <!-- Current level vertical line -->
+                                @if (hasNextSibling(resource)) {
+                                <div class="absolute left-0 top-0 h-full w-px bg-slate-200"
+                                    [style.left]="'calc(1rem + 12px + ' + ((resource.level - 1) * 32) + 'px)'"></div>
+                                } @else {
+                                <div class="absolute left-0 top-0 h-1/2 w-px bg-slate-200"
+                                    [style.left]="'calc(1rem + 12px + ' + ((resource.level - 1) * 32) + 'px)'"></div>
+                                }
+
+                                <!-- Horizontal line -->
+                                <div class="absolute left-0 top-1/2 h-px w-8 bg-slate-200"
+                                    [style.left]="'calc(1rem + 12px + ' + ((resource.level - 1) * 32) + 'px)'"></div>
+
+                                <!-- Content with icon -->
+                                <div class="flex items-center gap-2" [style.margin-left.px]="resource.level * 32">
+                                    @if (resource.hasChildren) {
+                                    <span
+                                        class="material-symbols-outlined text-slate-400 text-lg cursor-pointer hover:text-slate-600"
+                                        (click)="toggleExpand(resource)">
+                                        {{ resource.expanded ? 'remove_circle_outline' : 'add_circle_outline' }}
+                                    </span>
+                                    } @else {
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                    }
+
+                                    <span class="text-primary font-medium cursor-pointer hover:underline"
+                                        (click)="navigateToUserDashboard(resource, $event)">
+                                        {{ resource.name }}
+                                    </span>
+
+                                    @if (resource.badge) {
+                                    <span
+                                        class="bg-blue-100 text-blue-500 text-xs font-semibold px-2 py-0.5 rounded-full">
+                                        {{ resource.badge }}
+                                    </span>
+                                    }
+                                </div>
+                                }
+                            </td>
+
+                            <!-- Role Column -->
+                            <td class="px-4 py-4 whitespace-nowrap text-slate-600">
+                                {{ resource.role }}
+                            </td>
+
+                            <!-- Allocation Column -->
+                            <td class="px-4 py-4 whitespace-nowrap text-slate-600">
+                                {{ getValueOrDash(resource.allocation, '') }}
+                            </td>
+
+                            <!-- Assigned Project Column -->
+                            <td class="px-4 py-4 whitespace-nowrap text-slate-600">
+                                {{ getValueOrDash(resource.assignedProject) }}
+                            </td>
+
+                            <!-- Logged/Planned Column -->
+                            <td class="px-4 py-4 whitespace-nowrap text-slate-600">
+                                {{ getValueOrDash(resource.logged) }}/{{ getValueOrDash(resource.planned) }}
+                            </td>
+
+                            <!-- Utilization Column -->
+                            <td class="px-4 py-4 whitespace-nowrap text-slate-600">
+                                {{ getValueOrDash(resource.utilization, '') }}
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-200">
+                <div class="flex items-center space-x-2">
+                    <button (click)="expandAll()" [disabled]="isAllExpanded()" [class.opacity-50]="isAllExpanded()"
+                        [class.cursor-not-allowed]="isAllExpanded()"
+                        class="px-3 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 disabled:hover:bg-white">
+                        Expand All
+                    </button>
+                    <button (click)="collapseAll()" [disabled]="isAllCollapsed()" [class.opacity-50]="isAllCollapsed()"
+                        [class.cursor-not-allowed]="isAllCollapsed()"
+                        class="px-3 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 disabled:hover:bg-white">
+                        Collapse All
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

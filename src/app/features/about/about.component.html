@@ -1,0 +1,46 @@
+<section class="about-grid">
+  <article class="card bio">
+    <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=500" alt="Profile photo" />
+    <div>
+      <h2>About Me</h2>
+      <p>Full-stack engineer specializing in Angular and Spring Boot, focused on secure APIs, scalable systems, and clear user experiences.</p>
+      <p><strong>Development philosophy:</strong> Keep architecture simple, automate quality checks, and optimize for maintainability.</p>
+      <p><strong>Favorite tools:</strong> Angular, Spring Boot, PostgreSQL, Docker, GitHub Actions.</p>
+      <button type="button" (click)="downloadCv()">Download CV</button>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3>Skills</h3>
+    <div class="skills">
+      <div *ngFor="let skill of skills" class="skill-item">
+        <div class="name">{{ skill.name }}</div>
+        <div class="bar"><span [style.width.%]="skill.proficiency"></span></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3>Experience Timeline</h3>
+    <div class="timeline" *ngFor="let item of experience">
+      <div class="dot"></div>
+      <div>
+        <h4>{{ item.role }} · {{ item.company }}</h4>
+        <p>{{ item.startDate }} - {{ item.endDate || 'Present' }}</p>
+        <p>{{ item.description }}</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3>Education</h3>
+    <div class="timeline" *ngFor="let item of education">
+      <div class="dot"></div>
+      <div>
+        <h4>{{ item.degree }}</h4>
+        <p>{{ item.institution }}</p>
+        <p>{{ item.startDate }} - {{ item.endDate }}</p>
+      </div>
+    </div>
+  </article>
+</section>

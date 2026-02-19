@@ -1,0 +1,71 @@
+  <app-modal
+    [config]="modalConfig"
+    (onClose)="handleModalClose()"
+    (onAction)="handleAdd()">
+    <div class="flex space-x-4">
+      <!-- Billable -->
+      <label
+        class="flex items-center space-x-2 border rounded-lg px-4 py-2 cursor-pointer transition
+           hover:bg-gray-50"
+        [class.border-purple-500]="selected === 'billable'"
+      >
+        <input
+          type="radio"
+          name="billing"
+          value="billable"
+          class="text-purple-600 focus:ring-0"
+          [checked]="selected === 'billable'"
+          (change)="onSelect('billable')"
+        />
+        <span [class.text-purple-600]="selected === 'billable'">Billable</span>
+      </label>
+
+      <!-- Non-billable -->
+      <label
+        class="flex items-center space-x-2 border rounded-lg px-4 py-2 cursor-pointer transition
+           hover:bg-gray-50"
+        [class.border-purple-500]="selected === 'non-billable'"
+      >
+        <input
+          type="radio"
+          name="billing"
+          value="non-billable"
+          class="text-purple-600 focus:ring-0"
+          [checked]="selected === 'non-billable'"
+          (change)="onSelect('non-billable')"
+        />
+        <span [class.text-purple-600]="selected === 'non-billable'">Non-billable</span>
+      </label>
+    </div>
+    <form class="flex flex-col gap-3 mt-5" [formGroup]="filterForm">
+        <app-text-box
+          [config]="milestoneName"
+          formControlName="milestoneName">
+        </app-text-box>
+        @if (isFieldInvalid('milestoneName')) {
+            <p class="text-red-500 text-xs">{{ getFieldError('milestoneName') }}</p>
+        }
+
+        <app-date-input label="Milestone Start Date"  placeholder="DD.MM.YY" formControlName="milestoneStartDate"></app-date-input>
+        @if (isFieldInvalid('milestoneStartDate')) {
+            <p class="text-red-500 text-xs">{{ getFieldError('milestoneStartDate') }}</p>
+        }
+        <app-date-input label="Milestone End Date"  placeholder="DD.MM.YY" formControlName="milestoneEndDate"></app-date-input>
+        @if (isFieldInvalid('milestoneEndDate')) {
+            <p class="text-red-500 text-xs">{{ getFieldError('milestoneEndDate') }}</p>
+        }
+        @if (filterForm.hasError('dateRangeInvalid') && filterForm.get('milestoneEndDate')?.touched) {
+            <p class="text-red-500 text-xs">End date cannot be earlier than start date</p>
+        }
+
+        @if (selected === 'billable') {
+        <app-text-box
+          [config]="milestoneWeight"
+          formControlName="milestoneWeight">
+        </app-text-box>
+        @if (isFieldInvalid('milestoneWeight')) {
+           <p class="text-red-500 text-xs">{{ getFieldError('milestoneWeight') }}</p>
+        }
+      }
+    </form>
+  </app-modal>

@@ -1,0 +1,22 @@
+<section class="controls">
+  <input [(ngModel)]="search" placeholder="Search projects" />
+  <select [(ngModel)]="category">
+    <option value="">All categories</option>
+    <option *ngFor="let item of categories" [value]="item">{{ item }}</option>
+  </select>
+  <button type="button" (click)="loadProjects()">Apply</button>
+</section>
+
+<section class="grid">
+  <article class="card" *ngFor="let project of projects">
+    <div class="tag">{{ project.category || 'General' }}</div>
+    <h3>{{ project.title }}</h3>
+    <p>{{ project.description }}</p>
+    <p><strong>Role:</strong> {{ project.role }}</p>
+    <p><strong>Tech:</strong> {{ project.technologies }}</p>
+    <div class="links">
+      <a *ngIf="project.liveDemoUrl" [href]="project.liveDemoUrl" target="_blank">Live Demo</a>
+      <a *ngIf="project.githubUrl" [href]="project.githubUrl" target="_blank">GitHub</a>
+    </div>
+  </article>
+</section>

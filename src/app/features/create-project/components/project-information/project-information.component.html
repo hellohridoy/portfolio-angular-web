@@ -1,0 +1,60 @@
+<div><app-title [config]="titleConfig"></app-title></div>
+<div class="rounded-3xl border border-[#EAEAEA] p-8 bg-white  my-5">
+<h3 class="text-[#0F172A] text-bold tracking-tight">Basic Information</h3>
+  <div class="mt-5">
+      <!-- First Row -->
+    <form class="flex flex-col gap-3" [formGroup]="filterForm">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+      <app-text-box
+        [config]="projectName"
+        formControlName="projectName">
+      </app-text-box>
+      <app-text-box
+        [config]="companyNameConfig"
+        formControlName="companyName">
+      </app-text-box>
+    </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-5">
+        <app-reusable-dropdown
+          [config]="{ label: 'Project Category', placeholder: 'Select', options: getDropdownOptions('projectCategory') }"
+          (selectionChange)="onSelectionChange('projectCategory', $event)">
+        </app-reusable-dropdown>
+        <app-reusable-dropdown
+          [config]="{ label: 'Client Organization Type', placeholder: 'Select', options: getDropdownOptions('clientOrgType') }"
+          (selectionChange)="onSelectionChange('clientOrgType', $event)">
+        </app-reusable-dropdown>
+        <app-reusable-dropdown
+          [config]="{ label: 'Status', placeholder: 'Select', options: getDropdownOptions('status') }"
+          (selectionChange)="onSelectionChange('status', $event)">
+        </app-reusable-dropdown>
+      </div>
+      <app-text-box
+        [config]="{ label: 'Problem Statement', placeholder: '', type: 'textarea', rows: 5, autoResize: true }"
+        formControlName="queryText">
+      </app-text-box>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-5">
+        <app-text-box
+          [config]="valuation"
+          formControlName="valuation">
+        </app-text-box>
+        <app-date-input label="Assigned Date"  placeholder="DD.MM.YY" formControlName="assignedDate"></app-date-input>
+        <app-reusable-dropdown
+          [config]="{ label: 'Cost Center', placeholder: 'Select', options: getDropdownOptions('costCenter') }"
+          (selectionChange)="onSelectionChange('costCenter', $event)">
+        </app-reusable-dropdown>
+
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+        <app-text-box
+          [config]="uniqueIdentifier"
+          formControlName="uniqueIdentifier">
+        </app-text-box>
+        <app-text-box
+          [config]="jiraProjectLink"
+          formControlName="jiraProjectLink">
+        </app-text-box>
+      </div>
+    </form>
+
+  </div>
+  </div>

@@ -1,0 +1,51 @@
+{
+  "statistics": {
+    "totalTeamMembers": 8,
+    "activeProjects": 15,
+    "completedProjects": 3,
+    "totalWorkHours": {
+      "january": 1240,
+      "february": 1180,
+      "march": 1320,
+      "april": 1160,
+      "may": 1280,
+      "june": 0,
+      "july": 0,
+      "august": 1260,
+      "september": 1190,
+      "october": 1350,
+      "november": 1290,
+      "december": 1220
+    },
+    "utilizationRate": {
+      "january": 85.2,
+      "february": 81.1,
+      "march": 90.8,
+      "april": 79.8,
+      "may": 88.1,
+      "june": 0,
+      "july": 0,
+      "august": 86.7,
+      "september": 81.9,
+      "october": 92.9,
+      "november": 88.8,
+      "december": 84.0
+    },
+    "projectTypes": {
+      "mobile": 35,
+      "web": 40,
+      "backend": 15,
+      "testing": 7,
+      "design": 3
+    },
+    "skillDistribution": {
+      "frontend": 25,
+      "backend": 20,
+      "design": 15,
+      "testing": 15,
+      "devops": 12,
+      "analytics": 8,
+      "management": 5
+    }
+  }
+}

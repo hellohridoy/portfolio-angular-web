@@ -1,0 +1,51 @@
+<div class="p-6">
+  <!-- Header -->
+  <div class="flex items-center gap-4 mb-6">
+    <button (click)="goBack()" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+      <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+
+    <div class="flex flex-col">
+      <h1 class="text-2xl font-bold text-gray-900">
+        {{ userDetails?.full_name || 'Loading...' }}
+      </h1>
+      <p class="text-lg text-gray-600">
+        Pin: {{ userDetails?.pin || email }} | {{ userDetails?.designation_name}} | Department: {{userDetails?.department_name}}
+      </p>
+
+    </div>
+  </div>
+
+  <!-- Title -->
+  <app-title-with-button></app-title-with-button>
+
+  <!-- Statistic Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-5">
+    <app-dashboard-statistic-card [config]="allocationCardConfig"></app-dashboard-statistic-card>
+    <app-dashboard-statistic-card [config]="hoursCardConfig"></app-dashboard-statistic-card>
+    <app-dashboard-statistic-card [config]="utilizationCardConfig"></app-dashboard-statistic-card>
+  </div>
+
+  <!-- Project Summary Table -->
+  <div class="rounded-3xl border border-[#EAEAEA] p-8 bg-white shadow-[0_0_16px_rgba(0,0,0,0.08)] my-5">
+    <app-title [config]="{ title: 'Project Summary' }"></app-title>
+    @if (isDataLoaded) {
+      <app-data-table [config]="projectSummaryTableConfig"></app-data-table>
+    } @else if (hasError) {
+      <div class="text-center text-red-500 text-sm py-6">
+        {{ errorMessage || 'Failed to load data.' }}
+      </div>
+    } @else {
+      <div class="text-center text-gray-500 text-sm py-6">Loading data...</div>
+    }
+  </div>
+
+  <!-- Monthly Timesheet -->
+  <app-timesheet
+    [dateRange]="{ startDate: currentStartDate, endDate: currentEndDate }"
+    [email]="email">
+  </app-timesheet>
+
+</div>

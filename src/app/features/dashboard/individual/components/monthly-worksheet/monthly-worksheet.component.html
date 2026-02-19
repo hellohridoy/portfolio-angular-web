@@ -1,0 +1,231 @@
+
+  <div class="bg-white rounded-[24px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] overflow-hidden relative mx-auto border border-gray-100">
+
+    <!-- Header -->
+    <div class="px-8 py-6 pb-2">
+      <h1 class="font-manrope font-bold text-[18px] leading-[100%] text-[#1C1A26]">
+        Monthly Timesheet
+      </h1>
+    </div>
+
+    <!-- Error State -->
+    @if (hasError) {
+      <div class="flex justify-center items-center py-12">
+        <div class="text-center">
+          <div class="text-red-500 text-lg font-semibold mb-2">Error loading data</div>
+        </div>
+      </div>
+    }
+
+    <!-- No Data State -->
+    @if (hasNoData && !hasError) {
+      <div class="flex justify-center items-center py-12">
+        <div class="text-center">
+          <div class="text-gray-500 text-lg font-semibold mb-2">No timesheet data found</div>
+          <div class="text-gray-400 text-sm">No hours logged for the selected period</div>
+        </div>
+      </div>
+    }
+
+    <!-- Main Content -->
+    @if (!hasError && !hasNoData) {
+      <!-- Legend -->
+      <div class="px-8 py-4">
+        <div class="flex flex-wrap items-center justify-between text-sm gap-y-4">
+          <!-- Left side: Statuses -->
+          <div class="flex flex-wrap gap-6">
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 bg-gray-200 rounded-[2px]"></div>
+              <span class="text-gray-600 font-medium">Weekend</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 bg-blue-100 rounded-[2px]"></div>
+              <span class="text-gray-600 font-medium">Holiday</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 bg-orange-100 rounded-[2px]"></div>
+              <span class="text-gray-600 font-medium">On leave</span>
+            </div>
+          </div>
+
+          <!-- Right side: Project Categories -->
+          <div class="flex flex-wrap gap-6">
+            <div class="flex items-center gap-2">
+              <div [class]="getCategoryColorClass('development') + ' w-3 h-3 rounded-[2px]'"></div>
+              <span class="text-gray-600 font-medium">Development</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div [class]="getCategoryColorClass('amc') + ' w-3 h-3 rounded-[2px]'"></div>
+              <span class="text-gray-600 font-medium">AMC</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div [class]="getCategoryColorClass('rnd') + ' w-3 h-3 rounded-[2px]'"></div>
+              <span class="text-gray-600 font-medium">R&D</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div [class]="getCategoryColorClass('support') + ' w-3 h-3 rounded-[2px]'"></div>
+              <span class="text-gray-600 font-medium">Support</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div [class]="getCategoryColorClass('amc_support') + ' w-3 h-3 rounded-[2px]'"></div>
+              <span class="text-gray-600 font-medium">AMC & Support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons (Positioned relative to table container or specific area if needed, keeping absolute for now but ensuring z-index) -->
+      <button
+        (click)="previousDays()"
+        [disabled]="isPrevDaysDisabled"
+        [title]="'Previous ' + daysPerPage + ' Days'"
+        class="absolute left-2 top-1/2 transform -translate-y-1/2
+           w-8 h-8 flex items-center justify-center
+           rounded-full border border-gray-200
+           bg-white shadow-sm
+           hover:shadow-md transition-shadow z-30 disabled:opacity-50"
+        type="button"
+      >
+        <img
+          alt="Previous"
+          class="rotate-180 opacity-60"
+          height="12"
+          ngSrc="assets/svg/vector.png"
+          width="12"
+        />
+      </button>
+
+      <button
+        (click)="nextDays()"
+        [disabled]="isNextDaysDisabled"
+        [title]="'Next ' + daysPerPage + ' Days'"
+        class="absolute right-2 top-1/2 transform -translate-y-1/2
+           w-8 h-8 flex items-center justify-center
+           rounded-full border border-gray-200
+           bg-white shadow-sm
+           hover:shadow-md transition-shadow z-30 disabled:opacity-50"
+        type="button"
+      >
+        <img
+          alt="Next"
+          class="opacity-60"
+          height="12"
+          ngSrc="assets/svg/vector.png"
+          width="12"
+        />
+      </button>
+
+      <!-- Scrollable Table Container -->
+      <div #tableContainer
+           class="overflow-y-auto overflow-x-hidden max-h-[calc(100vh-280px)] mt-4 px-6 pb-4">
+        <div
+          #horizontalScroll
+          (scroll)="onTableScroll($event)"
+          class="timesheet-scroll-x overflow-x-auto min-w-full pb-2"
+        >
+          <table class="w-full border-separate border-spacing-0"> <!-- Changed to border-separate for proper sticky header behavior if needed, or keeping styling clean -->
+            <!-- Table Header -->
+            <thead class="sticky top-0 z-20 bg-white">
+            <tr>
+              <th class="p-4 py-3 text-left font-bold text-gray-800 sticky left-0 bg-[#F9FAFB] z-20 border-b border-gray-100 w-64 rounded-tl-lg"> <!-- Added background color to project name header -->
+                <div class=" py-3 px-4 rounded-lg">
+                    Project Name
+                </div>
+              </th>
+
+              @for (day of visibleDays; track trackByDate($index, day)) {
+                <th
+                  [ngClass]="getDayHeaderBackgroundClass(day)"
+                  class="text-center align-middle border-b border-gray-100 first:border-l-0"
+                  style="min-width: 50px; height: 60px;"
+                >
+                  <div class="flex flex-col items-center justify-center h-full">
+                     <div
+                    class="font-bold text-[14px] leading-tight text-gray-800"
+                  >
+                    {{ day.date }}
+                  </div>
+
+                  <div
+                    class="font-medium text-[12px] leading-tight text-gray-500 mt-1"
+                  >
+                    {{ day.dayName | slice:0:2 }} <!-- Truncate day name to 2 chars if needed like Su, Mo -->
+                  </div>
+                  </div>
+                </th>
+              }
+            </tr>
+            </thead>
+
+            <!-- Table Body -->
+            <tbody class="bg-white">
+              @for (project of projects; track trackByProjectId($index, project)) {
+                <tr class="hover:bg-gray-50 group">
+                  <!-- Project Name Column -->
+                  <td class="p-4 py-3 sticky left-0 bg-white z-10 border-b border-gray-50 group-hover:bg-gray-50">
+                    <app-project-category-component [project]="project"></app-project-category-component>
+                  </td>
+
+                  <!-- Hour Display Columns -->
+                  @for (day of visibleDays; track trackByDate($index, day)) {
+                    <td [ngClass]="getDayCellBackgroundClass(day)"
+                        class="px-1 py-3 border-b border-gray-50 text-center transition-colors"
+                    >
+              <span
+                [class]="getHourColorClass(getHourValue(project.id, day))"
+                [class.cursor-pointer]="isNumber(getHourValue(project.id, day))"
+                (click)="isNumber(getHourValue(project.id, day)) && addWorkLog(day)"
+              >
+                {{ getHourValue(project.id, day) }}
+              </span>
+
+                    </td>
+                  }
+                </tr>
+              }
+
+            <!-- Total Row -->
+            <tr class="font-bold">
+              <td class="pl-4 pr-4 py-3 sticky left-0 z-10 rounded-bl-[20px]" style="background-color: #F5EFFC;"> <!-- Applied specific background color -->
+                <div class="flex items-center gap-2 text-[#1C1A26]">
+                  <span class="text-lg font-bold">∑</span>
+                  <span class="font-bold">Hours</span>
+                </div>
+              </td>
+
+              @for (day of visibleDays; track trackByDate($index, day)) {
+                <td [ngClass]="getDayTotalBackgroundClass(day)"
+                    class="px-2 py-3 text-center border-t border-gray-100"
+                    [style.background-color]="day.isWeekend || day.isHoliday || day.isOnLeave ? '' : '#F5EFFC'"> <!-- Apply background only if not special day, or mix -->
+                  <span [class]="getHourColorClass(getDayTotal(day))">{{ getDayTotal(day) }}</span>
+                </td>
+              }
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="timesheet-scrollbar-wrap">
+          <div
+            #scrollbarTrack
+            class="timesheet-scrollbar-track"
+            (mousedown)="onScrollbarTrackPointerDown($event)"
+          >
+            <div
+              class="timesheet-scrollbar-thumb"
+              [style.width.%]="scrollThumbWidthPercent"
+              [style.left.%]="scrollThumbLeftPercent"
+              (mousedown)="onScrollbarThumbPointerDown($event)"
+            ></div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+
+<app-work-logs-modal
+  (onClose)="onWorkLogModalClose()"
+  (onWorkLogAdded)="onAddWorkLog($event)"
+  [modalConfig]="workLogModalConfig"
+  [workLogData]="workLogData">
+</app-work-logs-modal>

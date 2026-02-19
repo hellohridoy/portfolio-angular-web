@@ -1,0 +1,45 @@
+@if (config.show) {
+  <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+    <div class="bg-white rounded-2xl shadow-lg w-11/12 sm:w-full max-w-sm sm:max-w-md lg:max-w-lg flex flex-col overflow-hidden">
+      <div class="flex justify-between items-center p-4 border-b">
+        <h3 class="text-[20px] font-bold text-[#0F172A]">{{ config.title }}</h3>
+
+        <div class="flex items-center gap-4">
+          @if (config.extraText) {
+            <span
+              (click)="handleExtraAction()"
+              class="text-sm text-gray-500 cursor-pointer hover:underline"
+            >
+              {{ config.extraText }}
+            </span>
+          }
+          <button (click)="closeModal()">
+            <img [ngSrc]="svgName('cross')" alt="close" height="24" width="24">
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-6 py-5">
+        <ng-content></ng-content>
+      </div>
+
+      @if (config.showActionButton) {
+        <div class="bg-[#F5EFFC] px-4 py-3 flex justify-end rounded-b-2xl">
+          <app-primary-button
+            [config]="{
+        label: config.actionLabel,
+        type: 'button',
+        textColor: 'text-white',
+        block: false,
+        extraClasses: 'bg-purple-600 hover:bg-purple-700'
+      }"
+            (onClick)="handleAction()"
+          >
+          </app-primary-button>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+

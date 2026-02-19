@@ -1,0 +1,194 @@
+<div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+  <!-- Search and filters -->
+  <div class="flex items-center justify-between w-full px-6 py-3">
+    <div class="flex items-center w-full sm:w-64 relative">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()"
+        placeholder="Search Project"
+        class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+      />
+      <svg
+        class="w-5 h-5 text-gray-400 absolute right-3"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.6 3.6a7.5 7.5 0 0013.05 13.05z"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="px-6 py-3 bg-white-100 border-b border-gray-200">
+    <div class="flex items-center justify-between text-sm">
+      <div class="flex flex-wrap gap-4">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 bg-gray-300 rounded"></div>
+          <span>Weekend</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 bg-blue-300 rounded"></div>
+          <span>Holiday</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 bg-orange-300 rounded"></div>
+          <span>On leave</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+        <div class="flex items-center gap-2">
+          <div [class]="getCategoryColorClass('development') + ' w-3 h-3 rounded'"></div>
+          <span>Development</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div [class]="getCategoryColorClass('amc') + ' w-3 h-3 rounded'"></div>
+          <span>AMC</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div [class]="getCategoryColorClass('rnd') + ' w-3 h-3 rounded'"></div>
+          <span>R&D</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div [class]="getCategoryColorClass('support') + ' w-3 h-3 rounded'"></div>
+          <span>Support</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div [class]="getCategoryColorClass('amc_support') + ' w-3 h-3 rounded'"></div>
+          <span>AMC & Support</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  @if (hasNoData) {
+    <div class="flex flex-col items-center justify-center py-16 px-4">
+      <div class="w-16 h-16 mb-4 rounded-full bg-[#F1F5F9] flex items-center justify-center">
+        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+        </svg>
+      </div>
+      <h3 class="text-[#0F172A] font-bold text-[18px] mb-2">No data found</h3>
+      <p class="text-[#64748B] text-[14px] text-center">
+        No team work logs available for the selected period.
+      </p>
+    </div>
+  } @else {
+    <!-- Table -->
+    <table class="w-full text-sm">
+      <thead>
+      <tr class="text-gray-900 border-b font-bold bg-gray-50">
+        <th class="px-4 py-3 text-left w-80">Resources</th>
+
+        @for (day of getCurrentPageDays(); track trackByDate(day)) {
+          <th
+            class="text-center align-middle"
+            [ngClass]="getDayHeaderBackgroundClass(day)"
+            style="width:54px; height:56px;"
+          >
+            <div class="font-bold text-sm text-gray-900">
+              {{ day.date | date: 'dd' }}
+            </div>
+            <div class="text-xs text-gray-500">
+              {{ day.date | date: 'EEE' }}
+            </div>
+            @if (isWeekend(day.date)) {
+              <div class="text-xs text-gray-600 font-medium">WE</div>
+            } @else if (isHoliday(day.date)) {
+              <div class="text-xs text-blue-600 font-medium">HOL</div>
+            }
+          </th>
+        }
+      </tr>
+      </thead>
+
+      <tbody>
+        @for (member of members; track member.id) {
+          <tr
+            class="member-row border-b hover:bg-gray-50 cursor-pointer"
+            (click)="toggleMemberExpansion(member)"
+          >
+            <td class="px-4 py-3">
+              <div class="flex items-center gap-3">
+                <svg
+                  class="w-4 h-4 text-gray-500 transition-transform duration-200"
+                  [class.rotate-90]="member.expanded"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+
+                <img
+                  [src]="member.avatarUrl"
+                  [alt]="member.name"
+                  class="w-8 h-8 rounded-full object-cover"
+                />
+
+                <div>
+                  <div class="font-medium text-gray-900">{{ member.name }}</div>
+                  <div class="text-xs text-gray-500">
+                    {{ member.employeeId }} • {{ member.role }}
+                  </div>
+                  <div class="text-xs text-gray-400">
+                    {{ member.projects.length }} projects
+                  </div>
+                </div>
+              </div>
+            </td>
+
+            @for (day of getCurrentPageDays(); track trackByDate( day); let i = $index) {
+              <td
+                class="px-3 py-2 text-center font-semibold"
+                [ngClass]="getMemberCellBackgroundClass(member, day)"
+              >
+                {{ getMemberTotalHours(member, getCurrentPageStartIndex() + i) }}
+              </td>
+            }
+          </tr>
+
+          @if (member.expanded) {
+            @for (project of member.projects; track project.id) {
+              <tr class="bg-gray-50 border-b">
+                <td class="px-12 py-3 w-80">
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="w-3 h-3 rounded"
+                      [class]="getProjectColorClass(project.type)"
+                    ></div>
+                    <span class="font-medium text-purple-600">
+                    {{ project.name }}
+                  </span>
+                  </div>
+                </td>
+
+                @for (day of getCurrentPageDays(); track trackByDate( day); let i = $index) {
+                  <td
+                    class="px-3 py-2 text-center"
+                    [ngClass]="getProjectCellBackgroundClass(member, day)"
+                  >
+                    {{ getProjectWorkLog(project, member, getCurrentPageStartIndex() + i) }}
+                  </td>
+                }
+              </tr>
+            }
+          }
+        }
+      </tbody>
+    </table>
+  }
+</div>
